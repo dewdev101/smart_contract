@@ -1,0 +1,573 @@
+{
+  "address": "0x64DF07B9d30307F79DA7A2347882A9b0d85Aaa0a",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "RMRKNewContributorIsZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RMRKNewOwnerIsZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RMRKNotOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RMRKNotOwnerOrContributor",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "contributor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "isContributor",
+          "type": "bool"
+        }
+      ],
+      "name": "ContributorUpdate",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "targetAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint64",
+          "name": "assetId",
+          "type": "uint64"
+        },
+        {
+          "components": [
+            {
+              "internalType": "contract INftSoulAccessory",
+              "name": "childAddress",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "childId",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct NftLabV2.IntakeEquipArgs[]",
+          "name": "equipArgs",
+          "type": "tuple[]"
+        }
+      ],
+      "name": "bulkEquip",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getDefaultAssetId",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getStartChildIdx",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getStartPartId",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "contributor",
+          "type": "address"
+        }
+      ],
+      "name": "isContributor",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "contributor",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "grantRole",
+          "type": "bool"
+        }
+      ],
+      "name": "manageContributor",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "",
+          "type": "bytes"
+        }
+      ],
+      "name": "onERC721Received",
+      "outputs": [
+        {
+          "internalType": "bytes4",
+          "name": "",
+          "type": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "assetId",
+          "type": "uint64"
+        }
+      ],
+      "name": "setDefaultAssetId",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "startIdx",
+          "type": "uint256"
+        }
+      ],
+      "name": "setStartChildIdx",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "partId",
+          "type": "uint64"
+        }
+      ],
+      "name": "setStartPartId",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "targetAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startIdx",
+          "type": "uint256"
+        }
+      ],
+      "name": "transferAllChildrenToOwner",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "targetAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
+        }
+      ],
+      "name": "transferBack",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "targetAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
+        }
+      ],
+      "name": "unequipAll",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "targetAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
+        }
+      ],
+      "name": "upgradeNftSoul",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x7415c9046128f26ea9fcaf1cd8588109f26d478e03b156b2d6ec204397020ed6",
+  "receipt": {
+    "to": null,
+    "from": "0x506A675eDD76DaC9Af65e50F3c8F5cc41aF43763",
+    "contractAddress": "0x64DF07B9d30307F79DA7A2347882A9b0d85Aaa0a",
+    "transactionIndex": 0,
+    "gasUsed": "1117286",
+    "logsBloom": "0x00000000000020000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000020000000000000000000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000020000000000002000000000000000000000000000100000000000800000000000000",
+    "blockHash": "0x588522f8e991868beff48dfca969945e6b9b72f41f3db6538be92f3cfecf5379",
+    "transactionHash": "0x7415c9046128f26ea9fcaf1cd8588109f26d478e03b156b2d6ec204397020ed6",
+    "logs": [
+      {
+        "transactionIndex": 0,
+        "blockNumber": 53235902,
+        "transactionHash": "0x7415c9046128f26ea9fcaf1cd8588109f26d478e03b156b2d6ec204397020ed6",
+        "address": "0x64DF07B9d30307F79DA7A2347882A9b0d85Aaa0a",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000506a675edd76dac9af65e50f3c8f5cc41af43763"
+        ],
+        "data": "0x",
+        "logIndex": 0,
+        "blockHash": "0x588522f8e991868beff48dfca969945e6b9b72f41f3db6538be92f3cfecf5379"
+      }
+    ],
+    "blockNumber": 53235902,
+    "cumulativeGasUsed": "1117286",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "b5f2605e51f5bddfe6374ed30d2f5027",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.18+commit.87f61d96\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"RMRKNewContributorIsZeroAddress\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RMRKNewOwnerIsZeroAddress\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RMRKNotOwner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RMRKNotOwnerOrContributor\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"contributor\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isContributor\",\"type\":\"bool\"}],\"name\":\"ContributorUpdate\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"targetAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"tokenId\",\"type\":\"uint256\"},{\"internalType\":\"uint64\",\"name\":\"assetId\",\"type\":\"uint64\"},{\"components\":[{\"internalType\":\"contract INftSoulAccessory\",\"name\":\"childAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"childId\",\"type\":\"uint256\"}],\"internalType\":\"struct NftLabV2.IntakeEquipArgs[]\",\"name\":\"equipArgs\",\"type\":\"tuple[]\"}],\"name\":\"bulkEquip\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getDefaultAssetId\",\"outputs\":[{\"internalType\":\"uint64\",\"name\":\"\",\"type\":\"uint64\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getStartChildIdx\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getStartPartId\",\"outputs\":[{\"internalType\":\"uint64\",\"name\":\"\",\"type\":\"uint64\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"contributor\",\"type\":\"address\"}],\"name\":\"isContributor\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"contributor\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"grantRole\",\"type\":\"bool\"}],\"name\":\"manageContributor\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"name\":\"onERC721Received\",\"outputs\":[{\"internalType\":\"bytes4\",\"name\":\"\",\"type\":\"bytes4\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint64\",\"name\":\"assetId\",\"type\":\"uint64\"}],\"name\":\"setDefaultAssetId\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"startIdx\",\"type\":\"uint256\"}],\"name\":\"setStartChildIdx\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint64\",\"name\":\"partId\",\"type\":\"uint64\"}],\"name\":\"setStartPartId\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"targetAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"tokenId\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"startIdx\",\"type\":\"uint256\"}],\"name\":\"transferAllChildrenToOwner\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"targetAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"tokenId\",\"type\":\"uint256\"}],\"name\":\"transferBack\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"targetAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"tokenId\",\"type\":\"uint256\"}],\"name\":\"unequipAll\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"targetAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"tokenId\",\"type\":\"uint256\"}],\"name\":\"upgradeNftSoul\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"events\":{\"ContributorUpdate(address,bool)\":{\"details\":\"This can only be triggered by a current owner, so there is no need to include that information in the event.\",\"params\":{\"contributor\":\"Address of the account that had contributor role status updated\",\"isContributor\":\"A boolean value signifying whether the role has been granted (`true`) or revoked (`false`)\"}},\"OwnershipTransferred(address,address)\":{\"params\":{\"newOwner\":\"Address of the account receiving the ownership role\",\"previousOwner\":\"Address of the account that transferred their ownership role\"}}},\"kind\":\"dev\",\"methods\":{\"isContributor(address)\":{\"params\":{\"contributor\":\"Address of the contributor whose status we are checking\"},\"returns\":{\"_0\":\"Boolean value indicating whether the address is a contributor or not\"}},\"manageContributor(address,bool)\":{\"details\":\"Can only be called by the owner.Emits ***ContributorUpdate*** event.\",\"params\":{\"contributor\":\"Address of the contributor's account\",\"grantRole\":\"A boolean value signifying whether the contributor role is being granted (`true`) or revoked  (`false`)\"}},\"owner()\":{\"returns\":{\"_0\":\"Address of the current owner\"}},\"renounceOwnership()\":{\"details\":\"Can only be called by the current owner.Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is  only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Can only be called by the current owner.\",\"params\":{\"newOwner\":\"Address of the new owner's account\"}}},\"version\":1},\"userdoc\":{\"errors\":{\"RMRKNewContributorIsZeroAddress()\":[{\"notice\":\"Attempting to assign a 0x0 address as a contributor\"}],\"RMRKNewOwnerIsZeroAddress()\":[{\"notice\":\"Attempting to transfer the ownership to the 0x0 address\"}],\"RMRKNotOwner()\":[{\"notice\":\"Attempting to interact with a management function without being the smart contract's owner\"}],\"RMRKNotOwnerOrContributor()\":[{\"notice\":\"Attempting to interact with a function without being the owner or contributor of the collection\"}]},\"events\":{\"ContributorUpdate(address,bool)\":{\"notice\":\"Event that signifies that an address was granted contributor role or that the permission has been  revoked.\"},\"OwnershipTransferred(address,address)\":{\"notice\":\"Used to anounce the transfer of ownership.\"}},\"kind\":\"user\",\"methods\":{\"isContributor(address)\":{\"notice\":\"Used to check if the address is one of the contributors.\"},\"manageContributor(address,bool)\":{\"notice\":\"Adds or removes a contributor to the smart contract.\"},\"owner()\":{\"notice\":\"Returns the address of the current owner.\"},\"renounceOwnership()\":{\"notice\":\"Leaves the contract without owner. Functions using the `onlyOwner` modifier will be disabled.\"},\"transferOwnership(address)\":{\"notice\":\"Transfers ownership of the contract to a new owner.\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/NftLabV2.sol\":\"NftLabV2\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/token/ERC721/IERC721.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.8.0) (token/ERC721/IERC721.sol)\\n\\npragma solidity ^0.8.0;\\n\\nimport \\\"../../utils/introspection/IERC165.sol\\\";\\n\\n/**\\n * @dev Required interface of an ERC721 compliant contract.\\n */\\ninterface IERC721 is IERC165 {\\n    /**\\n     * @dev Emitted when `tokenId` token is transferred from `from` to `to`.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);\\n\\n    /**\\n     * @dev Emitted when `owner` enables `approved` to manage the `tokenId` token.\\n     */\\n    event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);\\n\\n    /**\\n     * @dev Emitted when `owner` enables or disables (`approved`) `operator` to manage all of its assets.\\n     */\\n    event ApprovalForAll(address indexed owner, address indexed operator, bool approved);\\n\\n    /**\\n     * @dev Returns the number of tokens in ``owner``'s account.\\n     */\\n    function balanceOf(address owner) external view returns (uint256 balance);\\n\\n    /**\\n     * @dev Returns the owner of the `tokenId` token.\\n     *\\n     * Requirements:\\n     *\\n     * - `tokenId` must exist.\\n     */\\n    function ownerOf(uint256 tokenId) external view returns (address owner);\\n\\n    /**\\n     * @dev Safely transfers `tokenId` token from `from` to `to`.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must exist and be owned by `from`.\\n     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.\\n     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon a safe transfer.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function safeTransferFrom(\\n        address from,\\n        address to,\\n        uint256 tokenId,\\n        bytes calldata data\\n    ) external;\\n\\n    /**\\n     * @dev Safely transfers `tokenId` token from `from` to `to`, checking first that contract recipients\\n     * are aware of the ERC721 protocol to prevent tokens from being forever locked.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must exist and be owned by `from`.\\n     * - If the caller is not `from`, it must have been allowed to move this token by either {approve} or {setApprovalForAll}.\\n     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon a safe transfer.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function safeTransferFrom(\\n        address from,\\n        address to,\\n        uint256 tokenId\\n    ) external;\\n\\n    /**\\n     * @dev Transfers `tokenId` token from `from` to `to`.\\n     *\\n     * WARNING: Note that the caller is responsible to confirm that the recipient is capable of receiving ERC721\\n     * or else they may be permanently lost. Usage of {safeTransferFrom} prevents loss, though the caller must\\n     * understand this adds an external call which potentially creates a reentrancy vulnerability.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must be owned by `from`.\\n     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(\\n        address from,\\n        address to,\\n        uint256 tokenId\\n    ) external;\\n\\n    /**\\n     * @dev Gives permission to `to` to transfer `tokenId` token to another account.\\n     * The approval is cleared when the token is transferred.\\n     *\\n     * Only a single account can be approved at a time, so approving the zero address clears previous approvals.\\n     *\\n     * Requirements:\\n     *\\n     * - The caller must own the token or be an approved operator.\\n     * - `tokenId` must exist.\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address to, uint256 tokenId) external;\\n\\n    /**\\n     * @dev Approve or remove `operator` as an operator for the caller.\\n     * Operators can call {transferFrom} or {safeTransferFrom} for any token owned by the caller.\\n     *\\n     * Requirements:\\n     *\\n     * - The `operator` cannot be the caller.\\n     *\\n     * Emits an {ApprovalForAll} event.\\n     */\\n    function setApprovalForAll(address operator, bool _approved) external;\\n\\n    /**\\n     * @dev Returns the account approved for `tokenId` token.\\n     *\\n     * Requirements:\\n     *\\n     * - `tokenId` must exist.\\n     */\\n    function getApproved(uint256 tokenId) external view returns (address operator);\\n\\n    /**\\n     * @dev Returns if the `operator` is allowed to manage all of the assets of `owner`.\\n     *\\n     * See {setApprovalForAll}\\n     */\\n    function isApprovedForAll(address owner, address operator) external view returns (bool);\\n}\\n\",\"keccak256\":\"0xab28a56179c1db258c9bf5235b382698cb650debecb51b23d12be9e241374b68\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.6.0) (token/ERC721/IERC721Receiver.sol)\\n\\npragma solidity ^0.8.0;\\n\\n/**\\n * @title ERC721 token receiver interface\\n * @dev Interface for any contract that wants to support safeTransfers\\n * from ERC721 asset contracts.\\n */\\ninterface IERC721Receiver {\\n    /**\\n     * @dev Whenever an {IERC721} `tokenId` token is transferred to this contract via {IERC721-safeTransferFrom}\\n     * by `operator` from `from`, this function is called.\\n     *\\n     * It must return its Solidity selector to confirm the token transfer.\\n     * If any other value is returned or the interface is not implemented by the recipient, the transfer will be reverted.\\n     *\\n     * The selector can be obtained in Solidity with `IERC721Receiver.onERC721Received.selector`.\\n     */\\n    function onERC721Received(\\n        address operator,\\n        address from,\\n        uint256 tokenId,\\n        bytes calldata data\\n    ) external returns (bytes4);\\n}\\n\",\"keccak256\":\"0xa82b58eca1ee256be466e536706850163d2ec7821945abd6b4778cfb3bee37da\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts v4.4.1 (utils/Context.sol)\\n\\npragma solidity ^0.8.0;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n}\\n\",\"keccak256\":\"0xe2e337e6dde9ef6b680e07338c493ebea1b5fd09b43424112868e9cc1706bca7\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts v4.4.1 (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.0;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x447a5f3ddc18419d41ff92b3773fb86471b1db25773e07f877f548918a185bf1\",\"license\":\"MIT\"},\"@rmrk-team/evm-contracts/contracts/RMRK/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.18;\\n\\nimport \\\"@openzeppelin/contracts/utils/Context.sol\\\";\\nimport \\\"../library/RMRKErrors.sol\\\";\\n\\n/**\\n * @title Ownable\\n * @author RMRK team\\n * @notice A minimal ownable smart contractf or owner and contributors.\\n * @dev This smart contract is based on \\\"openzeppelin's access/Ownable.sol\\\".\\n */\\ncontract Ownable is Context {\\n    address private _owner;\\n    mapping(address => uint256) private _contributors;\\n\\n    /**\\n     * @notice Used to anounce the transfer of ownership.\\n     * @param previousOwner Address of the account that transferred their ownership role\\n     * @param newOwner Address of the account receiving the ownership role\\n     */\\n    event OwnershipTransferred(\\n        address indexed previousOwner,\\n        address indexed newOwner\\n    );\\n\\n    /**\\n     * @notice Event that signifies that an address was granted contributor role or that the permission has been\\n     *  revoked.\\n     * @dev This can only be triggered by a current owner, so there is no need to include that information in the event.\\n     * @param contributor Address of the account that had contributor role status updated\\n     * @param isContributor A boolean value signifying whether the role has been granted (`true`) or revoked (`false`)\\n     */\\n    event ContributorUpdate(address indexed contributor, bool isContributor);\\n\\n    /**\\n     * @dev Reverts if called by any account other than the owner or an approved contributor.\\n     */\\n    modifier onlyOwnerOrContributor() {\\n        _onlyOwnerOrContributor();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Reverts if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _onlyOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Initializes the contract by setting the deployer as the initial owner.\\n     */\\n    constructor() {\\n        _transferOwnership(_msgSender());\\n    }\\n\\n    /**\\n     * @notice Returns the address of the current owner.\\n     * @return Address of the current owner\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @notice Leaves the contract without owner. Functions using the `onlyOwner` modifier will be disabled.\\n     * @dev Can only be called by the current owner.\\n     * @dev Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is\\n     *  only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @notice Transfers ownership of the contract to a new owner.\\n     * @dev Can only be called by the current owner.\\n     * @param newOwner Address of the new owner's account\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) revert RMRKNewOwnerIsZeroAddress();\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @notice Transfers ownership of the contract to a new owner.\\n     * @dev Internal function without access restriction.\\n     * @dev Emits ***OwnershipTransferred*** event.\\n     * @param newOwner Address of the new owner's account\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n\\n    /**\\n     * @notice Adds or removes a contributor to the smart contract.\\n     * @dev Can only be called by the owner.\\n     * @dev Emits ***ContributorUpdate*** event.\\n     * @param contributor Address of the contributor's account\\n     * @param grantRole A boolean value signifying whether the contributor role is being granted (`true`) or revoked\\n     *  (`false`)\\n     */\\n    function manageContributor(\\n        address contributor,\\n        bool grantRole\\n    ) external onlyOwner {\\n        if (contributor == address(0)) revert RMRKNewContributorIsZeroAddress();\\n        grantRole\\n            ? _contributors[contributor] = 1\\n            : _contributors[contributor] = 0;\\n        emit ContributorUpdate(contributor, grantRole);\\n    }\\n\\n    /**\\n     * @notice Used to check if the address is one of the contributors.\\n     * @param contributor Address of the contributor whose status we are checking\\n     * @return Boolean value indicating whether the address is a contributor or not\\n     */\\n    function isContributor(address contributor) public view returns (bool) {\\n        return _contributors[contributor] == 1;\\n    }\\n\\n    /**\\n     * @notice Used to verify that the caller is either the owner or a contributor.\\n     * @dev If the caller is not the owner or a contributor, the execution will be reverted.\\n     */\\n    function _onlyOwnerOrContributor() private view {\\n        if (owner() != _msgSender() && !isContributor(_msgSender()))\\n            revert RMRKNotOwnerOrContributor();\\n    }\\n\\n    /**\\n     * @notice Used to verify that the caller is the owner.\\n     * @dev If the caller is not the owner, the execution will be reverted.\\n     */\\n    function _onlyOwner() private view {\\n        if (owner() != _msgSender()) revert RMRKNotOwner();\\n    }\\n}\\n\",\"keccak256\":\"0xfefc5af6849e39e04e3d7a2b562057846c31cea128f84e3ba7ff0bfee9b5128c\",\"license\":\"Apache-2.0\"},\"@rmrk-team/evm-contracts/contracts/RMRK/equippable/IERC6220.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.18;\\n\\nimport \\\"../multiasset/IERC5773.sol\\\";\\n\\n/**\\n * @title IERC6220\\n * @author RMRK team\\n * @notice Interface smart contract of the RMRK equippable module.\\n */\\ninterface IERC6220 is IERC5773 {\\n    /**\\n     * @notice Used to store the core structure of the `Equippable` RMRK lego.\\n     * @return assetId The ID of the asset equipping a child\\n     * @return childAssetId The ID of the asset used as equipment\\n     * @return childId The ID of token that is equipped\\n     * @return childEquippableAddress Address of the collection to which the child asset belongs to\\n     */\\n    struct Equipment {\\n        uint64 assetId;\\n        uint64 childAssetId;\\n        uint256 childId;\\n        address childEquippableAddress;\\n    }\\n\\n    /**\\n     * @notice Used to provide a struct for inputing equip data.\\n     * @dev Only used for input and not storage of data.\\n     * @return tokenId ID of the token we are managing\\n     * @return childIndex Index of a child in the list of token's active children\\n     * @return assetId ID of the asset that we are equipping into\\n     * @return slotPartId ID of the slot part that we are using to equip\\n     * @return childAssetId ID of the asset that we are equipping\\n     */\\n    struct IntakeEquip {\\n        uint256 tokenId;\\n        uint256 childIndex;\\n        uint64 assetId;\\n        uint64 slotPartId;\\n        uint64 childAssetId;\\n    }\\n\\n    /**\\n     * @notice Used to notify listeners that a child's asset has been equipped into one of its parent assets.\\n     * @param tokenId ID of the token that had an asset equipped\\n     * @param assetId ID of the asset associated with the token we are equipping into\\n     * @param slotPartId ID of the slot we are using to equip\\n     * @param childId ID of the child token we are equipping into the slot\\n     * @param childAddress Address of the child token's collection\\n     * @param childAssetId ID of the asset associated with the token we are equipping\\n     */\\n    event ChildAssetEquipped(\\n        uint256 indexed tokenId,\\n        uint64 indexed assetId,\\n        uint64 indexed slotPartId,\\n        uint256 childId,\\n        address childAddress,\\n        uint64 childAssetId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that a child's asset has been unequipped from one of its parent assets.\\n     * @param tokenId ID of the token that had an asset unequipped\\n     * @param assetId ID of the asset associated with the token we are unequipping out of\\n     * @param slotPartId ID of the slot we are unequipping from\\n     * @param childId ID of the token being unequipped\\n     * @param childAddress Address of the collection that a token that is being unequipped belongs to\\n     * @param childAssetId ID of the asset associated with the token we are unequipping\\n     */\\n    event ChildAssetUnequipped(\\n        uint256 indexed tokenId,\\n        uint64 indexed assetId,\\n        uint64 indexed slotPartId,\\n        uint256 childId,\\n        address childAddress,\\n        uint64 childAssetId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that the assets belonging to a `equippableGroupId` have been marked as\\n     *  equippable into a given slot and parent\\n     * @param equippableGroupId ID of the equippable group being marked as equippable into the slot associated with\\n     *  `slotPartId` of the `parentAddress` collection\\n     * @param slotPartId ID of the slot part of the catalog into which the parts belonging to the equippable group\\n     *  associated with `equippableGroupId` can be equipped\\n     * @param parentAddress Address of the collection into which the parts belonging to `equippableGroupId` can be\\n     *  equipped\\n     */\\n    event ValidParentEquippableGroupIdSet(\\n        uint64 indexed equippableGroupId,\\n        uint64 indexed slotPartId,\\n        address parentAddress\\n    );\\n\\n    /**\\n     * @notice Used to equip a child into a token.\\n     * @dev The `IntakeEquip` stuct contains the following data:\\n     *  [\\n     *      tokenId,\\n     *      childIndex,\\n     *      assetId,\\n     *      slotPartId,\\n     *      childAssetId\\n     *  ]\\n     * @param data An `IntakeEquip` struct specifying the equip data\\n     */\\n    function equip(IntakeEquip memory data) external;\\n\\n    /**\\n     * @notice Used to unequip child from parent token.\\n     * @dev This can only be called by the owner of the token or by an account that has been granted permission to\\n     *  manage the given token by the current owner.\\n     * @param tokenId ID of the parent from which the child is being unequipped\\n     * @param assetId ID of the parent's asset that contains the `Slot` into which the child is equipped\\n     * @param slotPartId ID of the `Slot` from which to unequip the child\\n     */\\n    function unequip(\\n        uint256 tokenId,\\n        uint64 assetId,\\n        uint64 slotPartId\\n    ) external;\\n\\n    /**\\n     * @notice Used to check whether the token has a given child equipped.\\n     * @dev This is used to prevent from transferring a child that is equipped.\\n     * @param tokenId ID of the parent token for which we are querying for\\n     * @param childAddress Address of the child token's smart contract\\n     * @param childId ID of the child token\\n     * @return A boolean value indicating whether the child token is equipped into the given token or not\\n     */\\n    function isChildEquipped(\\n        uint256 tokenId,\\n        address childAddress,\\n        uint256 childId\\n    ) external view returns (bool);\\n\\n    /**\\n     * @notice Used to verify whether a token can be equipped into a given parent's slot.\\n     * @param parent Address of the parent token's smart contract\\n     * @param tokenId ID of the token we want to equip\\n     * @param assetId ID of the asset associated with the token we want to equip\\n     * @param slotId ID of the slot that we want to equip the token into\\n     * @return A boolean indicating whether the token with the given asset can be equipped into the desired slot\\n     */\\n    function canTokenBeEquippedWithAssetIntoSlot(\\n        address parent,\\n        uint256 tokenId,\\n        uint64 assetId,\\n        uint64 slotId\\n    ) external view returns (bool);\\n\\n    /**\\n     * @notice Used to get the Equipment object equipped into the specified slot of the desired token.\\n     * @dev The `Equipment` struct consists of the following data:\\n     *  [\\n     *      assetId,\\n     *      childAssetId,\\n     *      childId,\\n     *      childEquippableAddress\\n     *  ]\\n     * @param tokenId ID of the token for which we are retrieving the equipped object\\n     * @param targetCatalogAddress Address of the `Catalog` associated with the `Slot` part of the token\\n     * @param slotPartId ID of the `Slot` part that we are checking for equipped objects\\n     * @return The `Equipment` struct containing data about the equipped object\\n     */\\n    function getEquipment(\\n        uint256 tokenId,\\n        address targetCatalogAddress,\\n        uint64 slotPartId\\n    ) external view returns (Equipment memory);\\n\\n    /**\\n     * @notice Used to get the asset and equippable data associated with given `assetId`.\\n     * @param tokenId ID of the token for which to retrieve the asset\\n     * @param assetId ID of the asset of which we are retrieving\\n     * @return metadataURI The metadata URI of the asset\\n     * @return equippableGroupId ID of the equippable group this asset belongs to\\n     * @return catalogAddress The address of the catalog the part belongs to\\n     * @return partIds An array of IDs of parts included in the asset\\n     */\\n    function getAssetAndEquippableData(\\n        uint256 tokenId,\\n        uint64 assetId\\n    )\\n        external\\n        view\\n        returns (\\n            string memory metadataURI,\\n            uint64 equippableGroupId,\\n            address catalogAddress,\\n            uint64[] memory partIds\\n        );\\n}\\n\",\"keccak256\":\"0x424541709289117178bd3a51c9f6c8d93ee32cf14d0e1600abc4d6c4b9949328\",\"license\":\"Apache-2.0\"},\"@rmrk-team/evm-contracts/contracts/RMRK/library/RMRKErrors.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.18;\\n\\n/// @title RMRKErrors\\n/// @author RMRK team\\n/// @notice A collection of errors used in the RMRK suite\\n/// @dev Errors are kept in a centralised file in order to provide a central point of reference and to avoid error\\n///  naming collisions due to inheritance\\n\\n/// Attempting to grant the token to 0x0 address\\nerror ERC721AddressZeroIsNotaValidOwner();\\n/// Attempting to grant approval to the current owner of the token\\nerror ERC721ApprovalToCurrentOwner();\\n/// Attempting to grant approval when not being owner or approved for all should not be permitted\\nerror ERC721ApproveCallerIsNotOwnerNorApprovedForAll();\\n/// Attempting to get approvals for a token owned by 0x0 (considered non-existent)\\nerror ERC721ApprovedQueryForNonexistentToken();\\n/// Attempting to grant approval to self\\nerror ERC721ApproveToCaller();\\n/// Attempting to use an invalid token ID\\nerror ERC721InvalidTokenId();\\n/// Attempting to mint to 0x0 address\\nerror ERC721MintToTheZeroAddress();\\n/// Attempting to manage a token without being its owner or approved by the owner\\nerror ERC721NotApprovedOrOwner();\\n/// Attempting to mint an already minted token\\nerror ERC721TokenAlreadyMinted();\\n/// Attempting to transfer the token from an address that is not the owner\\nerror ERC721TransferFromIncorrectOwner();\\n/// Attempting to safe transfer to an address that is unable to receive the token\\nerror ERC721TransferToNonReceiverImplementer();\\n/// Attempting to transfer the token to a 0x0 address\\nerror ERC721TransferToTheZeroAddress();\\n/// Attempting to grant approval of assets to their current owner\\nerror RMRKApprovalForAssetsToCurrentOwner();\\n/// Attempting to grant approval of assets without being the caller or approved for all\\nerror RMRKApproveForAssetsCallerIsNotOwnerNorApprovedForAll();\\n/// Attempting to incorrectly configue a Catalog item\\nerror RMRKBadConfig();\\n/// Attempting to set the priorities with an array of length that doesn't match the length of active assets array\\nerror RMRKBadPriorityListLength();\\n/// Attempting to add an asset entry with `Part`s, without setting the `Catalog` address\\nerror RMRKCatalogRequiredForParts();\\n/// Attempting to transfer a soulbound (non-transferrable) token\\nerror RMRKCannotTransferSoulbound();\\n/// Attempting to accept a child that has already been accepted\\nerror RMRKChildAlreadyExists();\\n/// Attempting to interact with a child, using index that is higher than the number of children\\nerror RMRKChildIndexOutOfRange();\\n/// Attempting to find the index of a child token on a parent which does not own it.\\nerror RMRKChildNotFoundInParent();\\n/// Attempting to pass collaborator address array and collaborator permission array of different lengths\\nerror RMRKCollaboratorArraysNotEqualLength();\\n/// Attempting to register a collection that is already registered\\nerror RMRKCollectionAlreadyRegistered();\\n/// Attempting to manage or interact with colleciton that is not registered\\nerror RMRKCollectionNotRegistered();\\n/// Attempting to equip a `Part` with a child not approved by the Catalog\\nerror RMRKEquippableEquipNotAllowedByCatalog();\\n/// Attempting to use ID 0, which is not supported\\n/// @dev The ID 0 in RMRK suite is reserved for empty values. Guarding against its use ensures the expected operation\\nerror RMRKIdZeroForbidden();\\n/// Attempting to interact with an asset, using index greater than number of assets\\nerror RMRKIndexOutOfRange();\\n/// Attempting to reclaim a child that can't be reclaimed\\nerror RMRKInvalidChildReclaim();\\n/// Attempting to interact with an end-user account when the contract account is expected\\nerror RMRKIsNotContract();\\n/// Attempting to interact with a contract that had its operation locked\\nerror RMRKLocked();\\n/// Attempting to add a pending child after the number of pending children has reached the limit (default limit is 128)\\nerror RMRKMaxPendingChildrenReached();\\n/// Attempting to add a pending asset after the number of pending assets has reached the limit (default limit is\\n///  128)\\nerror RMRKMaxPendingAssetsReached();\\n/// Attempting to burn a total number of recursive children higher than maximum set\\n/// @param childContract Address of the collection smart contract in which the maximum number of recursive burns was reached\\n/// @param childId ID of the child token at which the maximum number of recursive burns was reached\\nerror RMRKMaxRecursiveBurnsReached(address childContract, uint256 childId);\\n/// Attempting to mint a number of tokens that would cause the total supply to be greater than maximum supply\\nerror RMRKMintOverMax();\\n/// Attempting to mint a nested token to a smart contract that doesn't support nesting\\nerror RMRKMintToNonRMRKNestableImplementer();\\n/// Attempting to pass complementary arrays of different lengths\\nerror RMRKMismachedArrayLength();\\n/// Attempting to transfer a child before it is unequipped\\nerror RMRKMustUnequipFirst();\\n/// Attempting to nest a child over the nestable limit (current limit is 100 levels of nesting)\\nerror RMRKNestableTooDeep();\\n/// Attempting to nest the token to own descendant, which would create a loop and leave the looped tokens in limbo\\nerror RMRKNestableTransferToDescendant();\\n/// Attempting to nest the token to a smart contract that doesn't support nesting\\nerror RMRKNestableTransferToNonRMRKNestableImplementer();\\n/// Attempting to nest the token into itself\\nerror RMRKNestableTransferToSelf();\\n/// Attempting to interact with an asset that can not be found\\nerror RMRKNoAssetMatchingId();\\n/// Attempting to manage an asset without owning it or having been granted permission by the owner to do so\\nerror RMRKNotApprovedForAssetsOrOwner();\\n/// Attempting to interact with a token without being its owner or having been granted permission by the\\n///  owner to do so\\n/// @dev When a token is nested, only the direct owner (NFT parent) can mange it. In that case, approved addresses are\\n///  not allowed to manage it, in order to ensure the expected behaviour\\nerror RMRKNotApprovedOrDirectOwner();\\n/// Attempting to manage a collection without being the collection's collaborator\\nerror RMRKNotCollectionCollaborator();\\n/// Attemting to manage a collection without being the collection's issuer\\nerror RMRKNotCollectionIssuer();\\n/// Attempting to manage a collection without being the collection's issuer or collaborator\\nerror RMRKNotCollectionIssuerOrCollaborator();\\n/// Attempting to compose an asset wihtout having an associated Catalog\\nerror RMRKNotComposableAsset();\\n/// Attempting to unequip an item that isn't equipped\\nerror RMRKNotEquipped();\\n/// Attempting to interact with a management function without being the smart contract's owner\\nerror RMRKNotOwner();\\n/// Attempting to interact with a function without being the owner or contributor of the collection\\nerror RMRKNotOwnerOrContributor();\\n/// Attempting to manage a collection without being the specific address\\nerror RMRKNotSpecificAddress();\\n/// Attempting to manage a token without being its owner\\nerror RMRKNotTokenOwner();\\n/// Attempting to transfer the ownership to the 0x0 address\\nerror RMRKNewOwnerIsZeroAddress();\\n/// Attempting to assign a 0x0 address as a contributor\\nerror RMRKNewContributorIsZeroAddress();\\n/// Attemtping to use `Ownable` interface without implementing it\\nerror RMRKOwnableNotImplemented();\\n/// Attempting an operation requiring the token being nested, while it is not\\nerror RMRKParentIsNotNFT();\\n/// Attempting to add a `Part` with an ID that is already used\\nerror RMRKPartAlreadyExists();\\n/// Attempting to use a `Part` that doesn't exist\\nerror RMRKPartDoesNotExist();\\n/// Attempting to use a `Part` that is `Fixed` when `Slot` kind of `Part` should be used\\nerror RMRKPartIsNotSlot();\\n/// Attempting to interact with a pending child using an index greater than the size of pending array\\nerror RMRKPendingChildIndexOutOfRange();\\n/// Attempting to add an asset using an ID that has already been used\\nerror RMRKAssetAlreadyExists();\\n/// Attempting to equip an item into a slot that already has an item equipped\\nerror RMRKSlotAlreadyUsed();\\n/// Attempting to equip an item into a `Slot` that the target asset does not implement\\nerror RMRKTargetAssetCannotReceiveSlot();\\n/// Attempting to equip a child into a `Slot` and parent that the child's collection doesn't support\\nerror RMRKTokenCannotBeEquippedWithAssetIntoSlot();\\n/// Attempting to compose a NFT of a token without active assets\\nerror RMRKTokenDoesNotHaveAsset();\\n/// Attempting to determine the asset with the top priority on a token without assets\\nerror RMRKTokenHasNoAssets();\\n/// Attempting to accept or transfer a child which does not match the one at the specified index\\nerror RMRKUnexpectedChildId();\\n/// Attempting to reject all pending assets but more assets than expected are pending\\nerror RMRKUnexpectedNumberOfAssets();\\n/// Attempting to reject all pending children but children assets than expected are pending\\nerror RMRKUnexpectedNumberOfChildren();\\n/// Attempting to accept or reject an asset which does not match the one at the specified index\\nerror RMRKUnexpectedAssetId();\\n/// Attempting an operation expecting a parent to the token which is not the actual one\\nerror RMRKUnexpectedParent();\\n/// Attempting not to pass an empty array of equippable addresses when adding or setting the equippable addresses\\nerror RMRKZeroLengthIdsPassed();\\n/// Attempting to set the royalties to a value higher than 100% (10000 in base points)\\nerror RMRKRoyaltiesTooHigh();\\n/// Attempting to do a bulk operation on a token that is not owned by the caller\\nerror RMRKCanOnlyDoBulkOperationsOnOwnedTokens();\\n/// Attempting to do a bulk operation with multiple tokens at a time\\nerror RMRKCanOnlyDoBulkOperationsWithOneTokenAtATime();\\n\",\"keccak256\":\"0x4e3229687e48807d6e192cb43e4cb6f447e905222a84e246c644a94c29a2f380\",\"license\":\"Apache-2.0\"},\"@rmrk-team/evm-contracts/contracts/RMRK/multiasset/IERC5773.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.18;\\n\\nimport \\\"@openzeppelin/contracts/utils/introspection/IERC165.sol\\\";\\n\\n/**\\n * @title IERC5773\\n * @author RMRK team\\n * @notice Interface smart contract of the RMRK multi asset module.\\n */\\ninterface IERC5773 is IERC165 {\\n    /**\\n     * @notice Used to notify listeners that an asset object is initialized at `assetId`.\\n     * @param assetId ID of the asset that was initialized\\n     */\\n    event AssetSet(uint64 indexed assetId);\\n\\n    /**\\n     * @notice Used to notify listeners that an asset object at `assetId` is added to token's pending asset\\n     *  array.\\n     * @param tokenIds An array of token IDs that received a new pending asset\\n     * @param assetId ID of the asset that has been added to the token's pending assets array\\n     * @param replacesId ID of the asset that would be replaced\\n     */\\n    event AssetAddedToTokens(\\n        uint256[] tokenIds,\\n        uint64 indexed assetId,\\n        uint64 indexed replacesId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that an asset object at `assetId` is accepted by the token and migrated\\n     *  from token's pending assets array to active assets array of the token.\\n     * @param tokenId ID of the token that had a new asset accepted\\n     * @param assetId ID of the asset that was accepted\\n     * @param replacesId ID of the asset that was replaced\\n     */\\n    event AssetAccepted(\\n        uint256 indexed tokenId,\\n        uint64 indexed assetId,\\n        uint64 indexed replacesId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that an asset object at `assetId` is rejected from token and is dropped\\n     *  from the pending assets array of the token.\\n     * @param tokenId ID of the token that had an asset rejected\\n     * @param assetId ID of the asset that was rejected\\n     */\\n    event AssetRejected(uint256 indexed tokenId, uint64 indexed assetId);\\n\\n    /**\\n     * @notice Used to notify listeners that token's prioritiy array is reordered.\\n     * @param tokenId ID of the token that had the asset priority array updated\\n     */\\n    event AssetPrioritySet(uint256 indexed tokenId);\\n\\n    /**\\n     * @notice Used to notify listeners that owner has granted an approval to the user to manage the assets of a\\n     *  given token.\\n     * @dev Approvals must be cleared on transfer\\n     * @param owner Address of the account that has granted the approval for all token's assets\\n     * @param approved Address of the account that has been granted approval to manage the token's assets\\n     * @param tokenId ID of the token on which the approval was granted\\n     */\\n    event ApprovalForAssets(\\n        address indexed owner,\\n        address indexed approved,\\n        uint256 indexed tokenId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that owner has granted approval to the user to manage assets of all of their\\n     *  tokens.\\n     * @param owner Address of the account that has granted the approval for all assets on all of their tokens\\n     * @param operator Address of the account that has been granted the approval to manage the token's assets on all of\\n     *  the tokens\\n     * @param approved Boolean value signifying whether the permission has been granted (`true`) or revoked (`false`)\\n     */\\n    event ApprovalForAllForAssets(\\n        address indexed owner,\\n        address indexed operator,\\n        bool approved\\n    );\\n\\n    /**\\n     * @notice Accepts an asset at from the pending array of given token.\\n     * @dev Migrates the asset from the token's pending asset array to the token's active asset array.\\n     * @dev Active assets cannot be removed by anyone, but can be replaced by a new asset.\\n     * @dev Requirements:\\n     *\\n     *  - The caller must own the token or be approved to manage the token's assets\\n     *  - `tokenId` must exist.\\n     *  - `index` must be in range of the length of the pending asset array.\\n     * @dev Emits an {AssetAccepted} event.\\n     * @param tokenId ID of the token for which to accept the pending asset\\n     * @param index Index of the asset in the pending array to accept\\n     * @param assetId ID of the asset expected to be in the index\\n     */\\n    function acceptAsset(\\n        uint256 tokenId,\\n        uint256 index,\\n        uint64 assetId\\n    ) external;\\n\\n    /**\\n     * @notice Rejects an asset from the pending array of given token.\\n     * @dev Removes the asset from the token's pending asset array.\\n     * @dev Requirements:\\n     *\\n     *  - The caller must own the token or be approved to manage the token's assets\\n     *  - `tokenId` must exist.\\n     *  - `index` must be in range of the length of the pending asset array.\\n     * @dev Emits a {AssetRejected} event.\\n     * @param tokenId ID of the token that the asset is being rejected from\\n     * @param index Index of the asset in the pending array to be rejected\\n     * @param assetId ID of the asset expected to be in the index\\n     */\\n    function rejectAsset(\\n        uint256 tokenId,\\n        uint256 index,\\n        uint64 assetId\\n    ) external;\\n\\n    /**\\n     * @notice Rejects all assets from the pending array of a given token.\\n     * @dev Effecitvely deletes the pending array.\\n     * @dev Requirements:\\n     *\\n     *  - The caller must own the token or be approved to manage the token's assets\\n     *  - `tokenId` must exist.\\n     * @dev Emits a {AssetRejected} event with assetId = 0.\\n     * @param tokenId ID of the token of which to clear the pending array.\\n     * @param maxRejections Maximum number of expected assets to reject, used to prevent from rejecting assets which\\n     *  arrive just before this operation.\\n     */\\n    function rejectAllAssets(uint256 tokenId, uint256 maxRejections) external;\\n\\n    /**\\n     * @notice Sets a new priority array for a given token.\\n     * @dev The priority array is a non-sequential list of `uint64`s, where the lowest value is considered highest\\n     *  priority.\\n     * @dev Value `0` of a priority is a special case equivalent to unitialized.\\n     * @dev Requirements:\\n     *\\n     *  - The caller must own the token or be approved to manage the token's assets\\n     *  - `tokenId` must exist.\\n     *  - The length of `priorities` must be equal the length of the active assets array.\\n     * @dev Emits a {AssetPrioritySet} event.\\n     * @param tokenId ID of the token to set the priorities for\\n     * @param priorities An array of priorities of active assets. The succesion of items in the priorities array\\n     *  matches that of the succesion of items in the active array\\n     */\\n    function setPriority(\\n        uint256 tokenId,\\n        uint64[] calldata priorities\\n    ) external;\\n\\n    /**\\n     * @notice Used to retrieve IDs of the active assets of given token.\\n     * @dev Asset data is stored by reference, in order to access the data corresponding to the ID, call\\n     *  `getAssetMetadata(tokenId, assetId)`.\\n     * @dev You can safely get 10k\\n     * @param tokenId ID of the token to retrieve the IDs of the active assets\\n     * @return An array of active asset IDs of the given token\\n     */\\n    function getActiveAssets(\\n        uint256 tokenId\\n    ) external view returns (uint64[] memory);\\n\\n    /**\\n     * @notice Used to retrieve IDs of the pending assets of given token.\\n     * @dev Asset data is stored by reference, in order to access the data corresponding to the ID, call\\n     *  `getAssetMetadata(tokenId, assetId)`.\\n     * @param tokenId ID of the token to retrieve the IDs of the pending assets\\n     * @return An array of pending asset IDs of the given token\\n     */\\n    function getPendingAssets(\\n        uint256 tokenId\\n    ) external view returns (uint64[] memory);\\n\\n    /**\\n     * @notice Used to retrieve the priorities of the active resoources of a given token.\\n     * @dev Asset priorities are a non-sequential array of uint64 values with an array size equal to active asset\\n     *  priorites.\\n     * @param tokenId ID of the token for which to retrieve the priorities of the active assets\\n     * @return An array of priorities of the active assets of the given token\\n     */\\n    function getActiveAssetPriorities(\\n        uint256 tokenId\\n    ) external view returns (uint64[] memory);\\n\\n    /**\\n     * @notice Used to retrieve the asset that will be replaced if a given asset from the token's pending array\\n     *  is accepted.\\n     * @dev Asset data is stored by reference, in order to access the data corresponding to the ID, call\\n     *  `getAssetMetadata(tokenId, assetId)`.\\n     * @param tokenId ID of the token to check\\n     * @param newAssetId ID of the pending asset which will be accepted\\n     * @return ID of the asset which will be replaced\\n     */\\n    function getAssetReplacements(\\n        uint256 tokenId,\\n        uint64 newAssetId\\n    ) external view returns (uint64);\\n\\n    /**\\n     * @notice Used to fetch the asset metadata of the specified token's active asset with the given index.\\n     * @dev Assets are stored by reference mapping `_assets[assetId]`.\\n     * @dev Can be overriden to implement enumerate, fallback or other custom logic.\\n     * @param tokenId ID of the token from which to retrieve the asset metadata\\n     * @param assetId Asset Id, must be in the active assets array\\n     * @return The metadata of the asset belonging to the specified index in the token's active assets\\n     *  array\\n     */\\n    function getAssetMetadata(\\n        uint256 tokenId,\\n        uint64 assetId\\n    ) external view returns (string memory);\\n\\n    // Approvals\\n\\n    /**\\n     * @notice Used to grant permission to the user to manage token's assets.\\n     * @dev This differs from transfer approvals, as approvals are not cleared when the approved party accepts or\\n     *  rejects an asset, or sets asset priorities. This approval is cleared on token transfer.\\n     * @dev Only a single account can be approved at a time, so approving the `0x0` address clears previous approvals.\\n     * @dev Requirements:\\n     *\\n     *  - The caller must own the token or be an approved operator.\\n     *  - `tokenId` must exist.\\n     * @dev Emits an {ApprovalForAssets} event.\\n     * @param to Address of the account to grant the approval to\\n     * @param tokenId ID of the token for which the approval to manage the assets is granted\\n     */\\n    function approveForAssets(address to, uint256 tokenId) external;\\n\\n    /**\\n     * @notice Used to retrieve the address of the account approved to manage assets of a given token.\\n     * @dev Requirements:\\n     *\\n     *  - `tokenId` must exist.\\n     * @param tokenId ID of the token for which to retrieve the approved address\\n     * @return Address of the account that is approved to manage the specified token's assets\\n     */\\n    function getApprovedForAssets(\\n        uint256 tokenId\\n    ) external view returns (address);\\n\\n    /**\\n     * @notice Used to add or remove an operator of assets for the caller.\\n     * @dev Operators can call {acceptAsset}, {rejectAsset}, {rejectAllAssets} or {setPriority} for any token\\n     *  owned by the caller.\\n     * @dev Requirements:\\n     *\\n     *  - The `operator` cannot be the caller.\\n     * @dev Emits an {ApprovalForAllForAssets} event.\\n     * @param operator Address of the account to which the operator role is granted or revoked from\\n     * @param approved The boolean value indicating whether the operator role is being granted (`true`) or revoked\\n     *  (`false`)\\n     */\\n    function setApprovalForAllForAssets(\\n        address operator,\\n        bool approved\\n    ) external;\\n\\n    /**\\n     * @notice Used to check whether the address has been granted the operator role by a given address or not.\\n     * @dev See {setApprovalForAllForAssets}.\\n     * @param owner Address of the account that we are checking for whether it has granted the operator role\\n     * @param operator Address of the account that we are checking whether it has the operator role or not\\n     * @return A boolean value indicating wehter the account we are checking has been granted the operator role\\n     */\\n    function isApprovedForAllForAssets(\\n        address owner,\\n        address operator\\n    ) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x6a636bd43afc12545647dcb169a3d836d2251ca8514e9255b35b38c7b3580cd8\",\"license\":\"Apache-2.0\"},\"@rmrk-team/evm-contracts/contracts/RMRK/nestable/IERC6059.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.18;\\n\\nimport \\\"@openzeppelin/contracts/utils/introspection/IERC165.sol\\\";\\n\\n/**\\n * @title IERC6059\\n * @author RMRK team\\n * @notice Interface smart contract of the RMRK nestable module.\\n */\\ninterface IERC6059 is IERC165 {\\n    /**\\n     * @notice The core struct of RMRK ownership.\\n     * @dev The `DirectOwner` struct is used to store information of the next immediate owner, be it the parent token or\\n     *  the externally owned account.\\n     * @dev If the token is owned by the externally owned account, the `tokenId` should equal `0`.\\n     * @param tokenId ID of the parent token\\n     * @param ownerAddress Address of the owner of the token. If the owner is another token, then the address should be\\n     *  the one of the parent token's collection smart contract. If the owner is externally owned account, the address\\n     *  should be the address of this account\\n     * @param isNft A boolean value signifying whether the token is owned by another token (`true`) or by an externally\\n     *  owned account (`false`)\\n     */\\n    struct DirectOwner {\\n        uint256 tokenId;\\n        address ownerAddress;\\n    }\\n\\n    /**\\n     * @notice Used to notify listeners that the token is being transferred.\\n     * @dev Emitted when `tokenId` token is transferred from `from` to `to`.\\n     * @param from Address of the previous immediate owner, which is a smart contract if the token was nested.\\n     * @param to Address of the new immediate owner, which is a smart contract if the token is being nested.\\n     * @param fromTokenId ID of the previous parent token. If the token was not nested before, the value should be `0`\\n     * @param toTokenId ID of the new parent token. If the token is not being nested, the value should be `0`\\n     * @param tokenId ID of the token being transferred\\n     */\\n    event NestTransfer(\\n        address indexed from,\\n        address indexed to,\\n        uint256 fromTokenId,\\n        uint256 toTokenId,\\n        uint256 indexed tokenId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that a new token has been added to a given token's pending children array.\\n     * @dev Emitted when a child NFT is added to a token's pending array.\\n     * @param tokenId ID of the token that received a new pending child token\\n     * @param childIndex Index of the proposed child token in the parent token's pending children array\\n     * @param childAddress Address of the proposed child token's collection smart contract\\n     * @param childId ID of the child token in the child token's collection smart contract\\n     */\\n    event ChildProposed(\\n        uint256 indexed tokenId,\\n        uint256 childIndex,\\n        address indexed childAddress,\\n        uint256 indexed childId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that a new child token was accepted by the parent token.\\n     * @dev Emitted when a parent token accepts a token from its pending array, migrating it to the active array.\\n     * @param tokenId ID of the token that accepted a new child token\\n     * @param childIndex Index of the newly accepted child token in the parent token's active children array\\n     * @param childAddress Address of the child token's collection smart contract\\n     * @param childId ID of the child token in the child token's collection smart contract\\n     */\\n    event ChildAccepted(\\n        uint256 indexed tokenId,\\n        uint256 childIndex,\\n        address indexed childAddress,\\n        uint256 indexed childId\\n    );\\n\\n    /**\\n     * @notice Used to notify listeners that all pending child tokens of a given token have been rejected.\\n     * @dev Emitted when a token removes all a child tokens from its pending array.\\n     * @param tokenId ID of the token that rejected all of the pending children\\n     */\\n    event AllChildrenRejected(uint256 indexed tokenId);\\n\\n    /**\\n     * @notice Used to notify listeners a child token has been transferred from parent token.\\n     * @dev Emitted when a token transfers a child from itself, transferring ownership to the root owner.\\n     * @param tokenId ID of the token that transferred a child token\\n     * @param childIndex Index of a child in the array from which it is being transferred\\n     * @param childAddress Address of the child token's collection smart contract\\n     * @param childId ID of the child token in the child token's collection smart contract\\n     * @param fromPending A boolean value signifying whether the token was in the pending child tokens array (`true`) or\\n     *  in the active child tokens array (`false`)\\n     * @param toZero A boolean value signifying whether the token is being transferred to the `0x0` address (`true`) or\\n     *  not (`false`)\\n     */\\n    event ChildTransferred(\\n        uint256 indexed tokenId,\\n        uint256 childIndex,\\n        address indexed childAddress,\\n        uint256 indexed childId,\\n        bool fromPending,\\n        bool toZero\\n    );\\n\\n    /**\\n     * @notice The core child token struct, holding the information about the child tokens.\\n     * @return tokenId ID of the child token in the child token's collection smart contract\\n     * @return contractAddress Address of the child token's smart contract\\n     */\\n    struct Child {\\n        uint256 tokenId;\\n        address contractAddress;\\n    }\\n\\n    /**\\n     * @notice Used to retrieve the *root* owner of a given token.\\n     * @dev The *root* owner of the token is an externally owned account (EOA). If the given token is child of another\\n     *  NFT, this will return an EOA address. Otherwise, if the token is owned by an EOA, this EOA wil be returned.\\n     * @param tokenId ID of the token for which the *root* owner has been retrieved\\n     * @return owner The *root* owner of the token\\n     */\\n    function ownerOf(uint256 tokenId) external view returns (address owner);\\n\\n    /**\\n     * @notice Used to retrieve the immediate owner of the given token.\\n     * @dev If the immediate owner is another token, the address returned, should be the one of the parent token's\\n     *  collection smart contract.\\n     * @param tokenId ID of the token for which the RMRK owner is being retrieved\\n     * @return Address of the given token's owner\\n     * @return The ID of the parent token. Should be `0` if the owner is an externally owned account\\n     * @return The boolean value signifying whether the owner is an NFT or not\\n     */\\n    function directOwnerOf(\\n        uint256 tokenId\\n    ) external view returns (address, uint256, bool);\\n\\n    /**\\n     * @notice Used to burn a given token.\\n     * @dev When a token is burned, all of its child tokens are recursively burned as well.\\n     * @dev When specifying the maximum recursive burns, the execution will be reverted if there are more children to be\\n     *  burned.\\n     * @dev Setting the `maxRecursiveBurn` value to 0 will only attempt to burn the specified token and revert if there\\n     *  are any child tokens present.\\n     * @dev The approvals are cleared when the token is burned.\\n     * @dev Requirements:\\n     *\\n     *  - `tokenId` must exist.\\n     * @dev Emits a {Transfer} event.\\n     * @param tokenId ID of the token to burn\\n     * @param maxRecursiveBurns Maximum number of tokens to recursively burn\\n     * @return Number of recursively burned children\\n     */\\n    function burn(\\n        uint256 tokenId,\\n        uint256 maxRecursiveBurns\\n    ) external returns (uint256);\\n\\n    /**\\n     * @notice Used to add a child token to a given parent token.\\n     * @dev This adds the child token into the given parent token's pending child tokens array.\\n     * @dev Requirements:\\n     *\\n     *  - `directOwnerOf` on the child contract must resolve to the called contract.\\n     *  - the pending array of the parent contract must not be full.\\n     * @param parentId ID of the parent token to receive the new child token\\n     * @param childId ID of the new proposed child token\\n     * @param data Additional data with no specified format\\n     */\\n    function addChild(\\n        uint256 parentId,\\n        uint256 childId,\\n        bytes memory data\\n    ) external;\\n\\n    /**\\n     * @notice Used to accept a pending child token for a given parent token.\\n     * @dev This moves the child token from parent token's pending child tokens array into the active child tokens\\n     *  array.\\n     * @param parentId ID of the parent token for which the child token is being accepted\\n     * @param childIndex Index of a child tokem in the given parent's pending children array\\n     * @param childAddress Address of the collection smart contract of the child token expected to be located at the\\n     *  specified index of the given parent token's pending children array\\n     * @param childId ID of the child token expected to be located at the specified index of the given parent token's\\n     *  pending children array\\n     */\\n    function acceptChild(\\n        uint256 parentId,\\n        uint256 childIndex,\\n        address childAddress,\\n        uint256 childId\\n    ) external;\\n\\n    /**\\n     * @notice Used to reject all pending children of a given parent token.\\n     * @dev Removes the children from the pending array mapping.\\n     * @dev This does not update the ownership storage data on children. If necessary, ownership can be reclaimed by the\\n     *  rootOwner of the previous parent.\\n     * @dev Requirements:\\n     *\\n     * Requirements:\\n     *\\n     * - `parentId` must exist\\n     * @param parentId ID of the parent token for which to reject all of the pending tokens.\\n     * @param maxRejections Maximum number of expected children to reject, used to prevent from rejecting children which\\n     *  arrive just before this operation.\\n     */\\n    function rejectAllChildren(\\n        uint256 parentId,\\n        uint256 maxRejections\\n    ) external;\\n\\n    /**\\n     * @notice Used to transfer a child token from a given parent token.\\n     * @dev When transferring a child token, the owner of the token is set to `to`, or is not updated in the event of\\n     *  `to` being the `0x0` address.\\n     * @param tokenId ID of the parent token from which the child token is being transferred\\n     * @param to Address to which to transfer the token to\\n     * @param destinationId ID of the token to receive this child token (MUST be 0 if the destination is not a token)\\n     * @param childIndex Index of a token we are transferring, in the array it belongs to (can be either active array or\\n     *  pending array)\\n     * @param childAddress Address of the child token's collection smart contract.\\n     * @param childId ID of the child token in its own collection smart contract.\\n     * @param isPending A boolean value indicating whether the child token being transferred is in the pending array of\\n     *  the parent token (`true`) or in the active array (`false`)\\n     * @param data Additional data with no specified format, sent in call to `_to`\\n     */\\n    function transferChild(\\n        uint256 tokenId,\\n        address to,\\n        uint256 destinationId,\\n        uint256 childIndex,\\n        address childAddress,\\n        uint256 childId,\\n        bool isPending,\\n        bytes memory data\\n    ) external;\\n\\n    /**\\n     * @notice Used to retrieve the active child tokens of a given parent token.\\n     * @dev Returns array of Child structs existing for parent token.\\n     * @dev The Child struct consists of the following values:\\n     *  [\\n     *      tokenId,\\n     *      contractAddress\\n     *  ]\\n     * @param parentId ID of the parent token for which to retrieve the active child tokens\\n     * @return An array of Child structs containing the parent token's active child tokens\\n     */\\n    function childrenOf(\\n        uint256 parentId\\n    ) external view returns (Child[] memory);\\n\\n    /**\\n     * @notice Used to retrieve the pending child tokens of a given parent token.\\n     * @dev Returns array of pending Child structs existing for given parent.\\n     * @dev The Child struct consists of the following values:\\n     *  [\\n     *      tokenId,\\n     *      contractAddress\\n     *  ]\\n     * @param parentId ID of the parent token for which to retrieve the pending child tokens\\n     * @return An array of Child structs containing the parent token's pending child tokens\\n     */\\n    function pendingChildrenOf(\\n        uint256 parentId\\n    ) external view returns (Child[] memory);\\n\\n    /**\\n     * @notice Used to retrieve a specific active child token for a given parent token.\\n     * @dev Returns a single Child struct locating at `index` of parent token's active child tokens array.\\n     * @dev The Child struct consists of the following values:\\n     *  [\\n     *      tokenId,\\n     *      contractAddress\\n     *  ]\\n     * @param parentId ID of the parent token for which the child is being retrieved\\n     * @param index Index of the child token in the parent token's active child tokens array\\n     * @return A Child struct containing data about the specified child\\n     */\\n    function childOf(\\n        uint256 parentId,\\n        uint256 index\\n    ) external view returns (Child memory);\\n\\n    /**\\n     * @notice Used to retrieve a specific pending child token from a given parent token.\\n     * @dev Returns a single Child struct locating at `index` of parent token's active child tokens array.\\n     * @dev The Child struct consists of the following values:\\n     *  [\\n     *      tokenId,\\n     *      contractAddress\\n     *  ]\\n     * @param parentId ID of the parent token for which the pending child token is being retrieved\\n     * @param index Index of the child token in the parent token's pending child tokens array\\n     * @return A Child struct containting data about the specified child\\n     */\\n    function pendingChildOf(\\n        uint256 parentId,\\n        uint256 index\\n    ) external view returns (Child memory);\\n\\n    /**\\n     * @notice Used to transfer the token into another token.\\n     * @param from Address of the direct owner of the token to be transferred\\n     * @param to Address of the receiving token's collection smart contract\\n     * @param tokenId ID of the token being transferred\\n     * @param destinationId ID of the token to receive the token being transferred\\n     * @param data Additional data with no specified format, sent in the addChild call\\n     */\\n    function nestTransferFrom(\\n        address from,\\n        address to,\\n        uint256 tokenId,\\n        uint256 destinationId,\\n        bytes memory data\\n    ) external;\\n}\\n\",\"keccak256\":\"0x9662ce54fceb1078c1c151d6eccc5a389a72a7d71b7f357e39e1f1fb3ecf36fb\",\"license\":\"Apache-2.0\"},\"contracts/NftLabV2.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.16;\\n\\nimport \\\"@openzeppelin/contracts/token/ERC721/IERC721.sol\\\";\\nimport \\\"@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol\\\";\\nimport \\\"@rmrk-team/evm-contracts/contracts/RMRK/access/Ownable.sol\\\";\\nimport \\\"@rmrk-team/evm-contracts/contracts/RMRK/equippable/IERC6220.sol\\\";\\nimport \\\"@rmrk-team/evm-contracts/contracts/RMRK/nestable/IERC6059.sol\\\";\\nimport \\\"./INftSoul.sol\\\";\\nimport \\\"./INftSoulAccessory.sol\\\";\\n\\ncontract NftLabV2 is Ownable, IERC721Receiver {\\n    constructor() {}\\n\\n    uint256 private _startChildIdx = 6; // Note: component part id which is not allowed to equip or unequip\\n    uint64 private _defaultAssetId = 2;\\n    uint64 private _startPartId = 7; // Note: asa part id which allow to equip or unequip\\n    struct IntakeEquipArgs {\\n        INftSoulAccessory childAddress;\\n        uint256 childId;\\n    }\\n\\n    function getStartPartId() public view returns (uint64) {\\n        return _startPartId;\\n    }\\n\\n    function setStartPartId(uint64 partId) public onlyOwnerOrContributor {\\n        _startPartId = partId;\\n    }\\n\\n    function getDefaultAssetId() public view returns (uint64) {\\n        return _defaultAssetId;\\n    }\\n\\n    function setDefaultAssetId(uint64 assetId) public onlyOwnerOrContributor {\\n        _defaultAssetId = assetId;\\n    }\\n\\n    function getStartChildIdx() public view returns (uint256) {\\n        return _startChildIdx;\\n    }\\n\\n    function setStartChildIdx(uint256 startIdx) public onlyOwnerOrContributor {\\n        _startChildIdx = startIdx;\\n    }\\n\\n    function _beforeBulkEquip(address targetAddress, uint256 tokenId) internal {\\n        IERC721(targetAddress).transferFrom(msg.sender, address(this), tokenId);\\n    }\\n\\n    function _afterBulkEquip(address targetAddress, uint256 tokenId) internal {\\n        IERC721(targetAddress).transferFrom(address(this), msg.sender, tokenId);\\n    }\\n\\n    function upgradeNftSoul(address targetAddress, uint256 tokenId) public {\\n        _beforeBulkEquip(targetAddress, tokenId);\\n        INftSoul(targetAddress).addAssetToToken(tokenId, _defaultAssetId, 0);\\n        _afterBulkEquip(targetAddress, tokenId);\\n    }\\n\\n    function unequipAll(address targetAddress, uint256 tokenId) public {\\n        _beforeBulkEquip(targetAddress, tokenId);\\n        _unequipAll(targetAddress, tokenId);\\n        _afterBulkEquip(targetAddress, tokenId);\\n    }\\n\\n    function _unequipAll(address targetAddress, uint256 tokenId) internal {\\n        for (uint64 i = _startPartId; i <= _startPartId + 20; i++) {\\n            try\\n                IERC6220(targetAddress).unequip(tokenId, _defaultAssetId, i)\\n            {} catch {}\\n        }\\n    }\\n\\n    function transferAllChildrenToOwner(\\n        address targetAddress,\\n        uint256 tokenId,\\n        uint startIdx\\n    ) public {\\n        _beforeBulkEquip(targetAddress, tokenId);\\n        _transferAllChildrenToOwner(targetAddress, tokenId, startIdx);\\n        _afterBulkEquip(targetAddress, tokenId);\\n    }\\n\\n    function _transferAllChildrenToOwner(\\n        address targetAddress,\\n        uint256 tokenId,\\n        uint startIdx\\n    ) internal {\\n        IERC6059.Child[] memory children = IERC6059(targetAddress).childrenOf(\\n            tokenId\\n        );\\n        for (uint i = children.length - 1; i >= startIdx; i--) {\\n            IERC6059(address(targetAddress)).transferChild(\\n                tokenId,\\n                msg.sender,\\n                0,\\n                i,\\n                children[i].contractAddress,\\n                children[i].tokenId,\\n                false,\\n                \\\"\\\"\\n            );\\n        }\\n    }\\n\\n    struct IntakeEquip {\\n        uint256 tokenId;\\n        uint256 childIndex;\\n        uint64 assetId;\\n        uint64 slotPartId;\\n        uint64 childAssetId;\\n    }\\n\\n    function bulkEquip(\\n        address targetAddress,\\n        uint256 tokenId,\\n        uint64 assetId,\\n        IntakeEquipArgs[] memory equipArgs\\n    ) public {\\n        _beforeBulkEquip(targetAddress, tokenId);\\n        //unequip all + transfer back\\n        _unequipAll(targetAddress, tokenId);\\n        _transferAllChildrenToOwner(targetAddress, tokenId, _startChildIdx);\\n        _bulkEquip(targetAddress, tokenId, assetId, equipArgs);\\n        _afterBulkEquip(targetAddress, tokenId);\\n    }\\n\\n    function _bulkEquip(\\n        address targetAddress,\\n        uint256 tokenId,\\n        uint64 assetId,\\n        IntakeEquipArgs[] memory equipArgs\\n    ) internal {\\n        for (uint i = 0; i < equipArgs.length; i++) {\\n            //nest transfer + accept child + equip\\n            //nest transfer to nft soul\\n            IERC6059(address(equipArgs[i].childAddress)).nestTransferFrom(\\n                msg.sender,\\n                targetAddress,\\n                equipArgs[i].childId,\\n                tokenId,\\n                \\\"\\\"\\n            );\\n            IERC6059(targetAddress).acceptChild(\\n                tokenId,\\n                0,\\n                address(equipArgs[i].childAddress),\\n                equipArgs[i].childId\\n            );\\n            //construct intakeEquip\\n            uint64 childAssetId = equipArgs[i].childAddress.tokenIdToAssetId(\\n                equipArgs[i].childId\\n            );\\n            uint64 slotPartId = equipArgs[i]\\n                .childAddress\\n                .getDefaultNftSoulPartId();\\n            IERC6220.IntakeEquip memory intakeEquip = IERC6220.IntakeEquip(\\n                tokenId,\\n                _startChildIdx + i,\\n                assetId,\\n                slotPartId,\\n                childAssetId\\n            );\\n            // perform equip\\n            IERC6220(targetAddress).equip(intakeEquip);\\n        }\\n    }\\n\\n    function transferBack(address targetAddress, uint256 tokenId) public {\\n        _beforeBulkEquip(targetAddress, tokenId);\\n        _afterBulkEquip(targetAddress, tokenId);\\n    }\\n\\n    function onERC721Received(\\n        address,\\n        address,\\n        uint256,\\n        bytes memory\\n    ) public virtual override returns (bytes4) {\\n        return this.onERC721Received.selector;\\n    }\\n}\\n\",\"keccak256\":\"0x09ca90552c11621f3fd993890a5826bc8d5ebaa40f2f45f541a7303912d048ed\",\"license\":\"Apache-2.0\"},\"contracts/INftSoul.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.16;\\n\\n// ! deprecated but still used for backward compatibility\\n// ! use INftSoul.sol instead\\ninterface INftSoul {\\n    function mint(address to) external returns (uint256);\\n\\n    function ownerToTokenId(address owner) external view returns (uint256);\\n\\n    function addEquippableAssetEntry(\\n        uint64 equippableGroupId,\\n        address catalogAddress,\\n        string memory metadataURI,\\n        uint64[] calldata partIds\\n    ) external returns (uint256);\\n\\n    function addAssetToToken(\\n        uint256 tokenId,\\n        uint64 assetId,\\n        uint64 replacesAssetWithId\\n    ) external;\\n\\n    function acceptChild(\\n        uint256 parentId,\\n        uint256 childIndex,\\n        address childAddress,\\n        uint256 childId\\n    ) external;\\n\\n    function setAmountLimitPerUser(uint256 amountLimitPerUser_) external;\\n}\\n\",\"keccak256\":\"0xadaca70f4e76fadb52d1042110807a69b0368986a9a583296b68dd4ee61c35c7\",\"license\":\"Apache-2.0\"},\"contracts/INftSoulAccessory.sol\":{\"content\":\"// SPDX-License-Identifier: Apache-2.0\\n\\npragma solidity ^0.8.16;\\n\\n\\ninterface INftSoulAccessory {\\n   function tokenIdToAssetId(uint256 id) external view returns (uint64);\\n   function getAssetMetadata(uint256 tokenId,uint64 assetId) external returns (string memory);\\n   function getDefaultNftSoulPartId() external returns (uint64);\\n   function transferFrom(\\n        address from,\\n        address to,\\n        uint256 tokenId\\n    ) external;\\n}\\n\",\"keccak256\":\"0x29222787c375d0d9e31cf6b719be81495711937c0530fadc5395c337484d01d2\",\"license\":\"Apache-2.0\"}},\"version\":1}",
+  "bytecode": "0x60806040526006600255600380546001600160801b0319166807000000000000000217905534801561003057600080fd5b5061003a3361003f565b61008f565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6111fd8061009e6000396000f3fe608060405234801561001057600080fd5b506004361061010a5760003560e01c8063813f0313116100a25780639af7c2ea116100715780639af7c2ea1461025c5780639ed5e6a11461026d578063c8f2835f14610280578063e1d36d2414610293578063f2fde38b146102a657600080fd5b8063813f0313146102035780638da5cb5b146102165780638f80ca991461023157806390c2cae41461024957600080fd5b80632a8000fb116100de5780632a8000fb146101c2578063715018a6146101d557806379e8ca9e146101dd5780637f90c638146101f057600080fd5b80621d63551461010f578063051792a314610124578063150b7a021461014e5780631d0d35f514610185575b600080fd5b61012261011d366004610cc3565b6102b9565b005b6003546001600160401b03165b6040516001600160401b0390911681526020015b60405180910390f35b61016c61015c366004610d5d565b630a85bd0160e11b949350505050565b6040516001600160e01b03199091168152602001610145565b6101b2610193366004610e20565b6001600160a01b03166000908152600160208190526040909120541490565b6040519015158152602001610145565b6101226101d0366004610e59565b6102db565b610122610315565b6101226101eb366004610e76565b610329565b6101226101fe366004610e59565b6103e6565b610122610211366004610cc3565b610411565b6000546040516001600160a01b039091168152602001610145565b600354600160401b90046001600160401b0316610131565b610122610257366004610ed7565b610499565b600254604051908152602001610145565b61012261027b366004610fc8565b6104d6565b61012261028e366004610cc3565b6104fa565b6101226102a1366004610ffd565b610504565b6101226102b4366004610e20565b610511565b6102c3828261054c565b6102cd82826105b7565b6102d78282610682565b5050565b6102e36106bb565b600380546001600160401b03909216600160401b026fffffffffffffffff000000000000000019909216919091179055565b61031d6106fa565b6103276000610725565b565b6103316106fa565b6001600160a01b0382166103585760405163016b812760e71b815260040160405180910390fd5b8061037d576001600160a01b038216600090815260016020526040812081905561039c565b6001600160a01b03821660009081526001602081905260409091208190555b50816001600160a01b03167f4b5657e84cf8a17ac5587bbeb3cc2bab9826c4c67b8bad81b4849de49d37aac2826040516103da911515815260200190565b60405180910390a25050565b6103ee6106bb565b6003805467ffffffffffffffff19166001600160401b0392909216919091179055565b61041b828261054c565b600354604051631c7bb46160e01b8152600481018390526001600160401b039091166024820152600060448201526001600160a01b03831690631c7bb46190606401600060405180830381600087803b15801561047757600080fd5b505af115801561048b573d6000803e3d6000fd5b505050506102d78282610682565b6104a3848461054c565b6104ad84846105b7565b6104ba8484600254610775565b6104c684848484610901565b6104d08484610682565b50505050565b6104e0838361054c565b6104eb838383610775565b6104f58383610682565b505050565b6102cd828261054c565b61050c6106bb565b600255565b6105196106fa565b6001600160a01b03811661054057604051634ece6ecf60e01b815260040160405180910390fd5b61054981610725565b50565b6040516323b872dd60e01b8152336004820152306024820152604481018290526001600160a01b038316906323b872dd906064015b600060405180830381600087803b15801561059b57600080fd5b505af11580156105af573d6000803e3d6000fd5b505050505050565b600354600160401b90046001600160401b03165b6003546105e990600160401b90046001600160401b0316601461102c565b6001600160401b0316816001600160401b0316116104f55760035460405163184b353160e31b8152600481018490526001600160401b03918216602482015290821660448201526001600160a01b0384169063c259a98890606401600060405180830381600087803b15801561065e57600080fd5b505af192505050801561066f575060015b508061067a81611053565b9150506105cb565b6040516323b872dd60e01b8152306004820152336024820152604481018290526001600160a01b038316906323b872dd90606401610581565b6000546001600160a01b031633148015906106dc57506106da33610193565b155b15610327576040516301eca16760e41b815260040160405180910390fd5b6000546001600160a01b0316331461032757604051631c62d58f60e11b815260040160405180910390fd5b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b604051631bc6654760e21b8152600481018390526000906001600160a01b03851690636f19951c90602401600060405180830381865afa1580156107bd573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f191682016040526107e59190810190611079565b90506000600182516107f79190611138565b90505b8281106108fa57846001600160a01b031663defa80c3853360008587878151811061082757610827611151565b60200260200101516020015188888151811061084557610845611151565b60209081029190910101515160405160e088901b6001600160e01b031916815260048101969096526001600160a01b03948516602487015260448601939093526064850191909152909116608483015260a4820152600060c4820181905261010060e483015261010482015261012401600060405180830381600087803b1580156108cf57600080fd5b505af11580156108e3573d6000803e3d6000fd5b5050505080806108f290611167565b9150506107fa565b5050505050565b60005b81518110156108fa5781818151811061091f5761091f611151565b6020026020010151600001516001600160a01b031663064c0a3a338785858151811061094d5761094d611151565b60209081029190910181015101516040516001600160e01b031960e086901b1681526001600160a01b03938416600482015292909116602483015260448201526064810187905260a06084820152600060a482015260c401600060405180830381600087803b1580156109bf57600080fd5b505af11580156109d3573d6000803e3d6000fd5b50505050846001600160a01b031663e97ceaa88560008585815181106109fb576109fb611151565b602002602001015160000151868681518110610a1957610a19611151565b6020026020010151602001516040518563ffffffff1660e01b8152600401610a63949392919093845260208401929092526001600160a01b03166040830152606082015260800190565b600060405180830381600087803b158015610a7d57600080fd5b505af1158015610a91573d6000803e3d6000fd5b505050506000828281518110610aa957610aa9611151565b6020026020010151600001516001600160a01b031663730b7422848481518110610ad557610ad5611151565b6020026020010151602001516040518263ffffffff1660e01b8152600401610aff91815260200190565b602060405180830381865afa158015610b1c573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610b40919061117e565b90506000838381518110610b5657610b56611151565b6020026020010151600001516001600160a01b031663822c733e6040518163ffffffff1660e01b81526004016020604051808303816000875af1158015610ba1573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610bc5919061117e565b905060006040518060a0016040528088815260200185600254610be8919061119b565b81526001600160401b038089166020808401919091528582166040808501919091528783166060948501528051630e373dd360e21b81528551600482015291850151602483015284015182166044820152918301518116606483015260808301511660848201529091506001600160a01b038916906338dcf74c9060a401600060405180830381600087803b158015610c8057600080fd5b505af1158015610c94573d6000803e3d6000fd5b505050505050508080610ca6906111ae565b915050610904565b6001600160a01b038116811461054957600080fd5b60008060408385031215610cd657600080fd5b8235610ce181610cae565b946020939093013593505050565b634e487b7160e01b600052604160045260246000fd5b604080519081016001600160401b0381118282101715610d2757610d27610cef565b60405290565b604051601f8201601f191681016001600160401b0381118282101715610d5557610d55610cef565b604052919050565b60008060008060808587031215610d7357600080fd5b8435610d7e81610cae565b9350602085810135610d8f81610cae565b93506040860135925060608601356001600160401b0380821115610db257600080fd5b818801915088601f830112610dc657600080fd5b813581811115610dd857610dd8610cef565b610dea601f8201601f19168501610d2d565b91508082528984828501011115610e0057600080fd5b808484018584013760008482840101525080935050505092959194509250565b600060208284031215610e3257600080fd5b8135610e3d81610cae565b9392505050565b6001600160401b038116811461054957600080fd5b600060208284031215610e6b57600080fd5b8135610e3d81610e44565b60008060408385031215610e8957600080fd5b8235610e9481610cae565b915060208301358015158114610ea957600080fd5b809150509250929050565b60006001600160401b03821115610ecd57610ecd610cef565b5060051b60200190565b60008060008060808587031215610eed57600080fd5b8435610ef881610cae565b93506020858101359350604080870135610f1181610e44565b935060608701356001600160401b03811115610f2c57600080fd5b8701601f81018913610f3d57600080fd5b8035610f50610f4b82610eb4565b610d2d565b81815260069190911b8201840190848101908b831115610f6f57600080fd5b928501925b82841015610fb85784848d031215610f8c5760008081fd5b610f94610d05565b8435610f9f81610cae565b8152848701358782015282529284019290850190610f74565b989b979a50959850505050505050565b600080600060608486031215610fdd57600080fd5b8335610fe881610cae565b95602085013595506040909401359392505050565b60006020828403121561100f57600080fd5b5035919050565b634e487b7160e01b600052601160045260246000fd5b6001600160401b0381811683821601908082111561104c5761104c611016565b5092915050565b60006001600160401b0380831681810361106f5761106f611016565b6001019392505050565b6000602080838503121561108c57600080fd5b82516001600160401b038111156110a257600080fd5b8301601f810185136110b357600080fd5b80516110c1610f4b82610eb4565b81815260069190911b820183019083810190878311156110e057600080fd5b928401925b8284101561112d57604084890312156110fe5760008081fd5b611106610d05565b845181528585015161111781610cae565b81870152825260409390930192908401906110e5565b979650505050505050565b8181038181111561114b5761114b611016565b92915050565b634e487b7160e01b600052603260045260246000fd5b60008161117657611176611016565b506000190190565b60006020828403121561119057600080fd5b8151610e3d81610e44565b8082018082111561114b5761114b611016565b6000600182016111c0576111c0611016565b506001019056fea264697066735822122095499dbe53907d30e23105417e989f2b35c2b4e984403b545545c64197c0931664736f6c63430008120033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b506004361061010a5760003560e01c8063813f0313116100a25780639af7c2ea116100715780639af7c2ea1461025c5780639ed5e6a11461026d578063c8f2835f14610280578063e1d36d2414610293578063f2fde38b146102a657600080fd5b8063813f0313146102035780638da5cb5b146102165780638f80ca991461023157806390c2cae41461024957600080fd5b80632a8000fb116100de5780632a8000fb146101c2578063715018a6146101d557806379e8ca9e146101dd5780637f90c638146101f057600080fd5b80621d63551461010f578063051792a314610124578063150b7a021461014e5780631d0d35f514610185575b600080fd5b61012261011d366004610cc3565b6102b9565b005b6003546001600160401b03165b6040516001600160401b0390911681526020015b60405180910390f35b61016c61015c366004610d5d565b630a85bd0160e11b949350505050565b6040516001600160e01b03199091168152602001610145565b6101b2610193366004610e20565b6001600160a01b03166000908152600160208190526040909120541490565b6040519015158152602001610145565b6101226101d0366004610e59565b6102db565b610122610315565b6101226101eb366004610e76565b610329565b6101226101fe366004610e59565b6103e6565b610122610211366004610cc3565b610411565b6000546040516001600160a01b039091168152602001610145565b600354600160401b90046001600160401b0316610131565b610122610257366004610ed7565b610499565b600254604051908152602001610145565b61012261027b366004610fc8565b6104d6565b61012261028e366004610cc3565b6104fa565b6101226102a1366004610ffd565b610504565b6101226102b4366004610e20565b610511565b6102c3828261054c565b6102cd82826105b7565b6102d78282610682565b5050565b6102e36106bb565b600380546001600160401b03909216600160401b026fffffffffffffffff000000000000000019909216919091179055565b61031d6106fa565b6103276000610725565b565b6103316106fa565b6001600160a01b0382166103585760405163016b812760e71b815260040160405180910390fd5b8061037d576001600160a01b038216600090815260016020526040812081905561039c565b6001600160a01b03821660009081526001602081905260409091208190555b50816001600160a01b03167f4b5657e84cf8a17ac5587bbeb3cc2bab9826c4c67b8bad81b4849de49d37aac2826040516103da911515815260200190565b60405180910390a25050565b6103ee6106bb565b6003805467ffffffffffffffff19166001600160401b0392909216919091179055565b61041b828261054c565b600354604051631c7bb46160e01b8152600481018390526001600160401b039091166024820152600060448201526001600160a01b03831690631c7bb46190606401600060405180830381600087803b15801561047757600080fd5b505af115801561048b573d6000803e3d6000fd5b505050506102d78282610682565b6104a3848461054c565b6104ad84846105b7565b6104ba8484600254610775565b6104c684848484610901565b6104d08484610682565b50505050565b6104e0838361054c565b6104eb838383610775565b6104f58383610682565b505050565b6102cd828261054c565b61050c6106bb565b600255565b6105196106fa565b6001600160a01b03811661054057604051634ece6ecf60e01b815260040160405180910390fd5b61054981610725565b50565b6040516323b872dd60e01b8152336004820152306024820152604481018290526001600160a01b038316906323b872dd906064015b600060405180830381600087803b15801561059b57600080fd5b505af11580156105af573d6000803e3d6000fd5b505050505050565b600354600160401b90046001600160401b03165b6003546105e990600160401b90046001600160401b0316601461102c565b6001600160401b0316816001600160401b0316116104f55760035460405163184b353160e31b8152600481018490526001600160401b03918216602482015290821660448201526001600160a01b0384169063c259a98890606401600060405180830381600087803b15801561065e57600080fd5b505af192505050801561066f575060015b508061067a81611053565b9150506105cb565b6040516323b872dd60e01b8152306004820152336024820152604481018290526001600160a01b038316906323b872dd90606401610581565b6000546001600160a01b031633148015906106dc57506106da33610193565b155b15610327576040516301eca16760e41b815260040160405180910390fd5b6000546001600160a01b0316331461032757604051631c62d58f60e11b815260040160405180910390fd5b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b604051631bc6654760e21b8152600481018390526000906001600160a01b03851690636f19951c90602401600060405180830381865afa1580156107bd573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f191682016040526107e59190810190611079565b90506000600182516107f79190611138565b90505b8281106108fa57846001600160a01b031663defa80c3853360008587878151811061082757610827611151565b60200260200101516020015188888151811061084557610845611151565b60209081029190910101515160405160e088901b6001600160e01b031916815260048101969096526001600160a01b03948516602487015260448601939093526064850191909152909116608483015260a4820152600060c4820181905261010060e483015261010482015261012401600060405180830381600087803b1580156108cf57600080fd5b505af11580156108e3573d6000803e3d6000fd5b5050505080806108f290611167565b9150506107fa565b5050505050565b60005b81518110156108fa5781818151811061091f5761091f611151565b6020026020010151600001516001600160a01b031663064c0a3a338785858151811061094d5761094d611151565b60209081029190910181015101516040516001600160e01b031960e086901b1681526001600160a01b03938416600482015292909116602483015260448201526064810187905260a06084820152600060a482015260c401600060405180830381600087803b1580156109bf57600080fd5b505af11580156109d3573d6000803e3d6000fd5b50505050846001600160a01b031663e97ceaa88560008585815181106109fb576109fb611151565b602002602001015160000151868681518110610a1957610a19611151565b6020026020010151602001516040518563ffffffff1660e01b8152600401610a63949392919093845260208401929092526001600160a01b03166040830152606082015260800190565b600060405180830381600087803b158015610a7d57600080fd5b505af1158015610a91573d6000803e3d6000fd5b505050506000828281518110610aa957610aa9611151565b6020026020010151600001516001600160a01b031663730b7422848481518110610ad557610ad5611151565b6020026020010151602001516040518263ffffffff1660e01b8152600401610aff91815260200190565b602060405180830381865afa158015610b1c573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610b40919061117e565b90506000838381518110610b5657610b56611151565b6020026020010151600001516001600160a01b031663822c733e6040518163ffffffff1660e01b81526004016020604051808303816000875af1158015610ba1573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610bc5919061117e565b905060006040518060a0016040528088815260200185600254610be8919061119b565b81526001600160401b038089166020808401919091528582166040808501919091528783166060948501528051630e373dd360e21b81528551600482015291850151602483015284015182166044820152918301518116606483015260808301511660848201529091506001600160a01b038916906338dcf74c9060a401600060405180830381600087803b158015610c8057600080fd5b505af1158015610c94573d6000803e3d6000fd5b505050505050508080610ca6906111ae565b915050610904565b6001600160a01b038116811461054957600080fd5b60008060408385031215610cd657600080fd5b8235610ce181610cae565b946020939093013593505050565b634e487b7160e01b600052604160045260246000fd5b604080519081016001600160401b0381118282101715610d2757610d27610cef565b60405290565b604051601f8201601f191681016001600160401b0381118282101715610d5557610d55610cef565b604052919050565b60008060008060808587031215610d7357600080fd5b8435610d7e81610cae565b9350602085810135610d8f81610cae565b93506040860135925060608601356001600160401b0380821115610db257600080fd5b818801915088601f830112610dc657600080fd5b813581811115610dd857610dd8610cef565b610dea601f8201601f19168501610d2d565b91508082528984828501011115610e0057600080fd5b808484018584013760008482840101525080935050505092959194509250565b600060208284031215610e3257600080fd5b8135610e3d81610cae565b9392505050565b6001600160401b038116811461054957600080fd5b600060208284031215610e6b57600080fd5b8135610e3d81610e44565b60008060408385031215610e8957600080fd5b8235610e9481610cae565b915060208301358015158114610ea957600080fd5b809150509250929050565b60006001600160401b03821115610ecd57610ecd610cef565b5060051b60200190565b60008060008060808587031215610eed57600080fd5b8435610ef881610cae565b93506020858101359350604080870135610f1181610e44565b935060608701356001600160401b03811115610f2c57600080fd5b8701601f81018913610f3d57600080fd5b8035610f50610f4b82610eb4565b610d2d565b81815260069190911b8201840190848101908b831115610f6f57600080fd5b928501925b82841015610fb85784848d031215610f8c5760008081fd5b610f94610d05565b8435610f9f81610cae565b8152848701358782015282529284019290850190610f74565b989b979a50959850505050505050565b600080600060608486031215610fdd57600080fd5b8335610fe881610cae565b95602085013595506040909401359392505050565b60006020828403121561100f57600080fd5b5035919050565b634e487b7160e01b600052601160045260246000fd5b6001600160401b0381811683821601908082111561104c5761104c611016565b5092915050565b60006001600160401b0380831681810361106f5761106f611016565b6001019392505050565b6000602080838503121561108c57600080fd5b82516001600160401b038111156110a257600080fd5b8301601f810185136110b357600080fd5b80516110c1610f4b82610eb4565b81815260069190911b820183019083810190878311156110e057600080fd5b928401925b8284101561112d57604084890312156110fe5760008081fd5b611106610d05565b845181528585015161111781610cae565b81870152825260409390930192908401906110e5565b979650505050505050565b8181038181111561114b5761114b611016565b92915050565b634e487b7160e01b600052603260045260246000fd5b60008161117657611176611016565b506000190190565b60006020828403121561119057600080fd5b8151610e3d81610e44565b8082018082111561114b5761114b611016565b6000600182016111c0576111c0611016565b506001019056fea264697066735822122095499dbe53907d30e23105417e989f2b35c2b4e984403b545545c64197c0931664736f6c63430008120033",
+  "devdoc": {
+    "events": {
+      "ContributorUpdate(address,bool)": {
+        "details": "This can only be triggered by a current owner, so there is no need to include that information in the event.",
+        "params": {
+          "contributor": "Address of the account that had contributor role status updated",
+          "isContributor": "A boolean value signifying whether the role has been granted (`true`) or revoked (`false`)"
+        }
+      },
+      "OwnershipTransferred(address,address)": {
+        "params": {
+          "newOwner": "Address of the account receiving the ownership role",
+          "previousOwner": "Address of the account that transferred their ownership role"
+        }
+      }
+    },
+    "kind": "dev",
+    "methods": {
+      "isContributor(address)": {
+        "params": {
+          "contributor": "Address of the contributor whose status we are checking"
+        },
+        "returns": {
+          "_0": "Boolean value indicating whether the address is a contributor or not"
+        }
+      },
+      "manageContributor(address,bool)": {
+        "details": "Can only be called by the owner.Emits ***ContributorUpdate*** event.",
+        "params": {
+          "contributor": "Address of the contributor's account",
+          "grantRole": "A boolean value signifying whether the contributor role is being granted (`true`) or revoked  (`false`)"
+        }
+      },
+      "owner()": {
+        "returns": {
+          "_0": "Address of the current owner"
+        }
+      },
+      "renounceOwnership()": {
+        "details": "Can only be called by the current owner.Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is  only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Can only be called by the current owner.",
+        "params": {
+          "newOwner": "Address of the new owner's account"
+        }
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "errors": {
+      "RMRKNewContributorIsZeroAddress()": [
+        {
+          "notice": "Attempting to assign a 0x0 address as a contributor"
+        }
+      ],
+      "RMRKNewOwnerIsZeroAddress()": [
+        {
+          "notice": "Attempting to transfer the ownership to the 0x0 address"
+        }
+      ],
+      "RMRKNotOwner()": [
+        {
+          "notice": "Attempting to interact with a management function without being the smart contract's owner"
+        }
+      ],
+      "RMRKNotOwnerOrContributor()": [
+        {
+          "notice": "Attempting to interact with a function without being the owner or contributor of the collection"
+        }
+      ]
+    },
+    "events": {
+      "ContributorUpdate(address,bool)": {
+        "notice": "Event that signifies that an address was granted contributor role or that the permission has been  revoked."
+      },
+      "OwnershipTransferred(address,address)": {
+        "notice": "Used to anounce the transfer of ownership."
+      }
+    },
+    "kind": "user",
+    "methods": {
+      "isContributor(address)": {
+        "notice": "Used to check if the address is one of the contributors."
+      },
+      "manageContributor(address,bool)": {
+        "notice": "Adds or removes a contributor to the smart contract."
+      },
+      "owner()": {
+        "notice": "Returns the address of the current owner."
+      },
+      "renounceOwnership()": {
+        "notice": "Leaves the contract without owner. Functions using the `onlyOwner` modifier will be disabled."
+      },
+      "transferOwnership(address)": {
+        "notice": "Transfers ownership of the contract to a new owner."
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 176,
+        "contract": "contracts/NftLabV2.sol:NftLabV2",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 180,
+        "contract": "contracts/NftLabV2.sol:NftLabV2",
+        "label": "_contributors",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "astId": 1155,
+        "contract": "contracts/NftLabV2.sol:NftLabV2",
+        "label": "_startChildIdx",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1158,
+        "contract": "contracts/NftLabV2.sol:NftLabV2",
+        "label": "_defaultAssetId",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint64"
+      },
+      {
+        "astId": 1161,
+        "contract": "contracts/NftLabV2.sol:NftLabV2",
+        "label": "_startPartId",
+        "offset": 8,
+        "slot": "3",
+        "type": "t_uint64"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_mapping(t_address,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      },
+      "t_uint64": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8"
+      }
+    }
+  }
+}

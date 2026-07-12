@@ -1,0 +1,665 @@
+{
+  "address": "0x49C538F741d87260035e90012131eEfBD71f77A6",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "_name",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "_version",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "_signer",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyMinted",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidSignature",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "uId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "nftId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "signId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "nft",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "mintTo",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "nftSoulAccessoryAssetId",
+          "type": "uint64"
+        }
+      ],
+      "name": "ClaimNftSoulAccessory",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "uId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "nftId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "signId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "nft",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "mintTo",
+          "type": "address"
+        }
+      ],
+      "name": "ClaimBadgeNFT",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "uId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256[]",
+          "name": "nftIds",
+          "type": "uint256[]"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32[]",
+          "name": "signIds",
+          "type": "bytes32[]"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "nft",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "mintTo",
+          "type": "address"
+        }
+      ],
+      "name": "ClaimBadgeNFTBatch",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "NFTNFTSOULACCESSORYCLAIM_TYPEHASH",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "NFTCLAIMBATCH_TYPEHASH",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "NFTCLAIM_TYPEHASH",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "adminSigner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_uId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "contract INftSoulAccessory",
+          "name": "_nft",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_signId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "_mintTo",
+          "type": "address"
+        },
+        {
+          "internalType": "uint64",
+          "name": "_nftSoulAccessoryAssetId",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "claimNftSoulAccessory",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_uId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "contract INftBadge",
+          "name": "_nft",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_signId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "_mintTo",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "claimBadgeNFT",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_uId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "contract INftBadge",
+          "name": "_nft",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "_signIds",
+          "type": "bytes32[]"
+        },
+        {
+          "internalType": "address",
+          "name": "_mintTo",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "claimBadgeNFTBatch",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "hasMinted",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "",
+          "type": "bytes"
+        }
+      ],
+      "name": "onERC721Received",
+      "outputs": [
+        {
+          "internalType": "bytes4",
+          "name": "",
+          "type": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_signer",
+          "type": "address"
+        }
+      ],
+      "name": "updateAdminSigner",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_uId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "contract INftSoulAccessory",
+          "name": "_nft",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_signId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "_mintTo",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_signature",
+          "type": "bytes"
+        },
+        {
+          "internalType": "uint64",
+          "name": "_nftSoulAccessoryAssetId",
+          "type": "uint64"
+        }
+      ],
+      "name": "verifyClaimNftSoulAccessory",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_uId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "contract INftBadge",
+          "name": "_nft",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_signId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "_mintTo",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "verifyClaimBadgeNFT",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_uId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "contract INftBadge",
+          "name": "_nft",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "_signIds",
+          "type": "bytes32[]"
+        },
+        {
+          "internalType": "address",
+          "name": "_mintTo",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "verifyClaimBadgeNFTBatch",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x45ce21dab30eb26e2cc1d1fc599fc25c4be170c241a435c49ddfb8841bbc37b5",
+  "receipt": {
+    "to": null,
+    "from": "0x506A675eDD76DaC9Af65e50F3c8F5cc41aF43763",
+    "contractAddress": "0x49C538F741d87260035e90012131eEfBD71f77A6",
+    "transactionIndex": 0,
+    "gasUsed": "1266995",
+    "logsBloom": "0x00000000000020000002000000000000000000000000000000800000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000020000000000000000000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000020000000000002000000000000000000000000000000000000000800000000000000",
+    "blockHash": "0x9d43f1eeaffb1c120533291f9b817c0a22738c6575184a89966778d7bcb5c453",
+    "transactionHash": "0x45ce21dab30eb26e2cc1d1fc599fc25c4be170c241a435c49ddfb8841bbc37b5",
+    "logs": [
+      {
+        "transactionIndex": 0,
+        "blockNumber": 53235897,
+        "transactionHash": "0x45ce21dab30eb26e2cc1d1fc599fc25c4be170c241a435c49ddfb8841bbc37b5",
+        "address": "0x49C538F741d87260035e90012131eEfBD71f77A6",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000506a675edd76dac9af65e50f3c8f5cc41af43763"
+        ],
+        "data": "0x",
+        "logIndex": 0,
+        "blockHash": "0x9d43f1eeaffb1c120533291f9b817c0a22738c6575184a89966778d7bcb5c453"
+      }
+    ],
+    "blockNumber": 53235897,
+    "cumulativeGasUsed": "1266995",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "NftStationV2",
+    "2.0.0",
+    "0x506a675edd76dac9af65e50f3c8f5cc41af43763"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "3f45f671b2c3b8657532091ab6cf20a0",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.18+commit.87f61d96\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"string\",\"name\":\"_name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"_version\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"_signer\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AlreadyMinted\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidSignature\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"uId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"nftId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"signId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"nft\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"mintTo\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint64\",\"name\":\"nftSoulAccessoryAssetId\",\"type\":\"uint64\"}],\"name\":\"ClaimNftSoulAccessory\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"uId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"nftId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"signId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"nft\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"mintTo\",\"type\":\"address\"}],\"name\":\"ClaimBadgeNFT\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"uId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256[]\",\"name\":\"nftIds\",\"type\":\"uint256[]\"},{\"indexed\":false,\"internalType\":\"bytes32[]\",\"name\":\"signIds\",\"type\":\"bytes32[]\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"nft\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"mintTo\",\"type\":\"address\"}],\"name\":\"ClaimBadgeNFTBatch\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"NFTNFTSOULACCESSORYCLAIM_TYPEHASH\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"NFTCLAIMBATCH_TYPEHASH\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"NFTCLAIM_TYPEHASH\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"adminSigner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_uId\",\"type\":\"uint256\"},{\"internalType\":\"contract INftSoulAccessory\",\"name\":\"_nft\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"_signId\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"_mintTo\",\"type\":\"address\"},{\"internalType\":\"uint64\",\"name\":\"_nftSoulAccessoryAssetId\",\"type\":\"uint64\"},{\"internalType\":\"bytes\",\"name\":\"_signature\",\"type\":\"bytes\"}],\"name\":\"claimNftSoulAccessory\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_uId\",\"type\":\"uint256\"},{\"internalType\":\"contract INftBadge\",\"name\":\"_nft\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"_signId\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"_mintTo\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"_signature\",\"type\":\"bytes\"}],\"name\":\"claimBadgeNFT\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_uId\",\"type\":\"uint256\"},{\"internalType\":\"contract INftBadge\",\"name\":\"_nft\",\"type\":\"address\"},{\"internalType\":\"bytes32[]\",\"name\":\"_signIds\",\"type\":\"bytes32[]\"},{\"internalType\":\"address\",\"name\":\"_mintTo\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"_signature\",\"type\":\"bytes\"}],\"name\":\"claimBadgeNFTBatch\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"hasMinted\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"name\":\"onERC721Received\",\"outputs\":[{\"internalType\":\"bytes4\",\"name\":\"\",\"type\":\"bytes4\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_signer\",\"type\":\"address\"}],\"name\":\"updateAdminSigner\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_uId\",\"type\":\"uint256\"},{\"internalType\":\"contract INftSoulAccessory\",\"name\":\"_nft\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"_signId\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"_mintTo\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"_signature\",\"type\":\"bytes\"},{\"internalType\":\"uint64\",\"name\":\"_nftSoulAccessoryAssetId\",\"type\":\"uint64\"}],\"name\":\"verifyClaimNftSoulAccessory\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_uId\",\"type\":\"uint256\"},{\"internalType\":\"contract INftBadge\",\"name\":\"_nft\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"_signId\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"_mintTo\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"_signature\",\"type\":\"bytes\"}],\"name\":\"verifyClaimBadgeNFT\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_uId\",\"type\":\"uint256\"},{\"internalType\":\"contract INftBadge\",\"name\":\"_nft\",\"type\":\"address\"},{\"internalType\":\"bytes32[]\",\"name\":\"_signIds\",\"type\":\"bytes32[]\"},{\"internalType\":\"address\",\"name\":\"_mintTo\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"_signature\",\"type\":\"bytes\"}],\"name\":\"verifyClaimBadgeNFTBatch\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{\"onERC721Received(address,address,uint256,bytes)\":{\"details\":\"See {IERC721Receiver-onERC721Received}. Always returns `IERC721Receiver.onERC721Received.selector`.\"},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions anymore. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/NftStationV2.sol\":\"NftStationV2\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.7.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.0;\\n\\nimport \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * By default, the owner account will be the one that deploys the contract. This\\n * can later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the deployer as the initial owner.\\n     */\\n    constructor() {\\n        _transferOwnership(_msgSender());\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        require(owner() == _msgSender(), \\\"Ownable: caller is not the owner\\\");\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions anymore. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby removing any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        require(newOwner != address(0), \\\"Ownable: new owner is the zero address\\\");\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xa94b34880e3c1b0b931662cb1c09e5dfa6662f31cba80e07c5ee71cd135c9673\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.6.0) (token/ERC721/IERC721Receiver.sol)\\n\\npragma solidity ^0.8.0;\\n\\n/**\\n * @title ERC721 token receiver interface\\n * @dev Interface for any contract that wants to support safeTransfers\\n * from ERC721 asset contracts.\\n */\\ninterface IERC721Receiver {\\n    /**\\n     * @dev Whenever an {IERC721} `tokenId` token is transferred to this contract via {IERC721-safeTransferFrom}\\n     * by `operator` from `from`, this function is called.\\n     *\\n     * It must return its Solidity selector to confirm the token transfer.\\n     * If any other value is returned or the interface is not implemented by the recipient, the transfer will be reverted.\\n     *\\n     * The selector can be obtained in Solidity with `IERC721Receiver.onERC721Received.selector`.\\n     */\\n    function onERC721Received(\\n        address operator,\\n        address from,\\n        uint256 tokenId,\\n        bytes calldata data\\n    ) external returns (bytes4);\\n}\\n\",\"keccak256\":\"0xa82b58eca1ee256be466e536706850163d2ec7821945abd6b4778cfb3bee37da\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts v4.4.1 (token/ERC721/utils/ERC721Holder.sol)\\n\\npragma solidity ^0.8.0;\\n\\nimport \\\"../IERC721Receiver.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC721Receiver} interface.\\n *\\n * Accepts all token transfers.\\n * Make sure the contract is able to use its token with {IERC721-safeTransferFrom}, {IERC721-approve} or {IERC721-setApprovalForAll}.\\n */\\ncontract ERC721Holder is IERC721Receiver {\\n    /**\\n     * @dev See {IERC721Receiver-onERC721Received}.\\n     *\\n     * Always returns `IERC721Receiver.onERC721Received.selector`.\\n     */\\n    function onERC721Received(\\n        address,\\n        address,\\n        uint256,\\n        bytes memory\\n    ) public virtual override returns (bytes4) {\\n        return this.onERC721Received.selector;\\n    }\\n}\\n\",\"keccak256\":\"0x0108bf6a6ebd5f96678bed33a35947537263f96766131ee91461fb6485805028\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts v4.4.1 (utils/Context.sol)\\n\\npragma solidity ^0.8.0;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n}\\n\",\"keccak256\":\"0xe2e337e6dde9ef6b680e07338c493ebea1b5fd09b43424112868e9cc1706bca7\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Strings.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.8.0) (utils/Strings.sol)\\n\\npragma solidity ^0.8.0;\\n\\nimport \\\"./math/Math.sol\\\";\\n\\n/**\\n * @dev String operations.\\n */\\nlibrary Strings {\\n    bytes16 private constant _SYMBOLS = \\\"0123456789abcdef\\\";\\n    uint8 private constant _ADDRESS_LENGTH = 20;\\n\\n    /**\\n     * @dev Converts a `uint256` to its ASCII `string` decimal representation.\\n     */\\n    function toString(uint256 value) internal pure returns (string memory) {\\n        unchecked {\\n            uint256 length = Math.log10(value) + 1;\\n            string memory buffer = new string(length);\\n            uint256 ptr;\\n            /// @solidity memory-safe-assembly\\n            assembly {\\n                ptr := add(buffer, add(32, length))\\n            }\\n            while (true) {\\n                ptr--;\\n                /// @solidity memory-safe-assembly\\n                assembly {\\n                    mstore8(ptr, byte(mod(value, 10), _SYMBOLS))\\n                }\\n                value /= 10;\\n                if (value == 0) break;\\n            }\\n            return buffer;\\n        }\\n    }\\n\\n    /**\\n     * @dev Converts a `uint256` to its ASCII `string` hexadecimal representation.\\n     */\\n    function toHexString(uint256 value) internal pure returns (string memory) {\\n        unchecked {\\n            return toHexString(value, Math.log256(value) + 1);\\n        }\\n    }\\n\\n    /**\\n     * @dev Converts a `uint256` to its ASCII `string` hexadecimal representation with fixed length.\\n     */\\n    function toHexString(uint256 value, uint256 length) internal pure returns (string memory) {\\n        bytes memory buffer = new bytes(2 * length + 2);\\n        buffer[0] = \\\"0\\\";\\n        buffer[1] = \\\"x\\\";\\n        for (uint256 i = 2 * length + 1; i > 1; --i) {\\n            buffer[i] = _SYMBOLS[value & 0xf];\\n            value >>= 4;\\n        }\\n        require(value == 0, \\\"Strings: hex length insufficient\\\");\\n        return string(buffer);\\n    }\\n\\n    /**\\n     * @dev Converts an `address` with fixed length of 20 bytes to its not checksummed ASCII `string` hexadecimal representation.\\n     */\\n    function toHexString(address addr) internal pure returns (string memory) {\\n        return toHexString(uint256(uint160(addr)), _ADDRESS_LENGTH);\\n    }\\n}\\n\",\"keccak256\":\"0xa4d1d62251f8574deb032a35fc948386a9b4de74b812d4f545a1ac120486b48a\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/cryptography/ECDSA.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.8.0) (utils/cryptography/ECDSA.sol)\\n\\npragma solidity ^0.8.0;\\n\\nimport \\\"../Strings.sol\\\";\\n\\n/**\\n * @dev Elliptic Curve Digital Signature Algorithm (ECDSA) operations.\\n *\\n * These functions can be used to verify that a message was signed by the holder\\n * of the private keys of a given address.\\n */\\nlibrary ECDSA {\\n    enum RecoverError {\\n        NoError,\\n        InvalidSignature,\\n        InvalidSignatureLength,\\n        InvalidSignatureS,\\n        InvalidSignatureV // Deprecated in v4.8\\n    }\\n\\n    function _throwError(RecoverError error) private pure {\\n        if (error == RecoverError.NoError) {\\n            return; // no error: do nothing\\n        } else if (error == RecoverError.InvalidSignature) {\\n            revert(\\\"ECDSA: invalid signature\\\");\\n        } else if (error == RecoverError.InvalidSignatureLength) {\\n            revert(\\\"ECDSA: invalid signature length\\\");\\n        } else if (error == RecoverError.InvalidSignatureS) {\\n            revert(\\\"ECDSA: invalid signature 's' value\\\");\\n        }\\n    }\\n\\n    /**\\n     * @dev Returns the address that signed a hashed message (`hash`) with\\n     * `signature` or error string. This address can then be used for verification purposes.\\n     *\\n     * The `ecrecover` EVM opcode allows for malleable (non-unique) signatures:\\n     * this function rejects them by requiring the `s` value to be in the lower\\n     * half order, and the `v` value to be either 27 or 28.\\n     *\\n     * IMPORTANT: `hash` _must_ be the result of a hash operation for the\\n     * verification to be secure: it is possible to craft signatures that\\n     * recover to arbitrary addresses for non-hashed data. A safe way to ensure\\n     * this is by receiving a hash of the original message (which may otherwise\\n     * be too long), and then calling {toEthSignedMessageHash} on it.\\n     *\\n     * Documentation for signature generation:\\n     * - with https://web3js.readthedocs.io/en/v1.3.4/web3-eth-accounts.html#sign[Web3.js]\\n     * - with https://docs.ethers.io/v5/api/signer/#Signer-signMessage[ethers]\\n     *\\n     * _Available since v4.3._\\n     */\\n    function tryRecover(bytes32 hash, bytes memory signature) internal pure returns (address, RecoverError) {\\n        if (signature.length == 65) {\\n            bytes32 r;\\n            bytes32 s;\\n            uint8 v;\\n            // ecrecover takes the signature parameters, and the only way to get them\\n            // currently is to use assembly.\\n            /// @solidity memory-safe-assembly\\n            assembly {\\n                r := mload(add(signature, 0x20))\\n                s := mload(add(signature, 0x40))\\n                v := byte(0, mload(add(signature, 0x60)))\\n            }\\n            return tryRecover(hash, v, r, s);\\n        } else {\\n            return (address(0), RecoverError.InvalidSignatureLength);\\n        }\\n    }\\n\\n    /**\\n     * @dev Returns the address that signed a hashed message (`hash`) with\\n     * `signature`. This address can then be used for verification purposes.\\n     *\\n     * The `ecrecover` EVM opcode allows for malleable (non-unique) signatures:\\n     * this function rejects them by requiring the `s` value to be in the lower\\n     * half order, and the `v` value to be either 27 or 28.\\n     *\\n     * IMPORTANT: `hash` _must_ be the result of a hash operation for the\\n     * verification to be secure: it is possible to craft signatures that\\n     * recover to arbitrary addresses for non-hashed data. A safe way to ensure\\n     * this is by receiving a hash of the original message (which may otherwise\\n     * be too long), and then calling {toEthSignedMessageHash} on it.\\n     */\\n    function recover(bytes32 hash, bytes memory signature) internal pure returns (address) {\\n        (address recovered, RecoverError error) = tryRecover(hash, signature);\\n        _throwError(error);\\n        return recovered;\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-tryRecover} that receives the `r` and `vs` short-signature fields separately.\\n     *\\n     * See https://eips.ethereum.org/EIPS/eip-2098[EIP-2098 short signatures]\\n     *\\n     * _Available since v4.3._\\n     */\\n    function tryRecover(\\n        bytes32 hash,\\n        bytes32 r,\\n        bytes32 vs\\n    ) internal pure returns (address, RecoverError) {\\n        bytes32 s = vs & bytes32(0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff);\\n        uint8 v = uint8((uint256(vs) >> 255) + 27);\\n        return tryRecover(hash, v, r, s);\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-recover} that receives the `r and `vs` short-signature fields separately.\\n     *\\n     * _Available since v4.2._\\n     */\\n    function recover(\\n        bytes32 hash,\\n        bytes32 r,\\n        bytes32 vs\\n    ) internal pure returns (address) {\\n        (address recovered, RecoverError error) = tryRecover(hash, r, vs);\\n        _throwError(error);\\n        return recovered;\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-tryRecover} that receives the `v`,\\n     * `r` and `s` signature fields separately.\\n     *\\n     * _Available since v4.3._\\n     */\\n    function tryRecover(\\n        bytes32 hash,\\n        uint8 v,\\n        bytes32 r,\\n        bytes32 s\\n    ) internal pure returns (address, RecoverError) {\\n        // EIP-2 still allows signature malleability for ecrecover(). Remove this possibility and make the signature\\n        // unique. Appendix F in the Ethereum Yellow paper (https://ethereum.github.io/yellowpaper/paper.pdf), defines\\n        // the valid range for s in (301): 0 < s < secp256k1n \\u00f7 2 + 1, and for v in (302): v \\u2208 {27, 28}. Most\\n        // signatures from current libraries generate a unique signature with an s-value in the lower half order.\\n        //\\n        // If your library generates malleable signatures, such as s-values in the upper range, calculate a new s-value\\n        // with 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141 - s1 and flip v from 27 to 28 or\\n        // vice versa. If your library also generates signatures with 0/1 for v instead 27/28, add 27 to v to accept\\n        // these malleable signatures as well.\\n        if (uint256(s) > 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0) {\\n            return (address(0), RecoverError.InvalidSignatureS);\\n        }\\n\\n        // If the signature is valid (and not malleable), return the signer address\\n        address signer = ecrecover(hash, v, r, s);\\n        if (signer == address(0)) {\\n            return (address(0), RecoverError.InvalidSignature);\\n        }\\n\\n        return (signer, RecoverError.NoError);\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-recover} that receives the `v`,\\n     * `r` and `s` signature fields separately.\\n     */\\n    function recover(\\n        bytes32 hash,\\n        uint8 v,\\n        bytes32 r,\\n        bytes32 s\\n    ) internal pure returns (address) {\\n        (address recovered, RecoverError error) = tryRecover(hash, v, r, s);\\n        _throwError(error);\\n        return recovered;\\n    }\\n\\n    /**\\n     * @dev Returns an Ethereum Signed Message, created from a `hash`. This\\n     * produces hash corresponding to the one signed with the\\n     * https://eth.wiki/json-rpc/API#eth_sign[`eth_sign`]\\n     * JSON-RPC method as part of EIP-191.\\n     *\\n     * See {recover}.\\n     */\\n    function toEthSignedMessageHash(bytes32 hash) internal pure returns (bytes32) {\\n        // 32 is the length in bytes of hash,\\n        // enforced by the type signature above\\n        return keccak256(abi.encodePacked(\\\"\\\\x19Ethereum Signed Message:\\\\n32\\\", hash));\\n    }\\n\\n    /**\\n     * @dev Returns an Ethereum Signed Message, created from `s`. This\\n     * produces hash corresponding to the one signed with the\\n     * https://eth.wiki/json-rpc/API#eth_sign[`eth_sign`]\\n     * JSON-RPC method as part of EIP-191.\\n     *\\n     * See {recover}.\\n     */\\n    function toEthSignedMessageHash(bytes memory s) internal pure returns (bytes32) {\\n        return keccak256(abi.encodePacked(\\\"\\\\x19Ethereum Signed Message:\\\\n\\\", Strings.toString(s.length), s));\\n    }\\n\\n    /**\\n     * @dev Returns an Ethereum Signed Typed Data, created from a\\n     * `domainSeparator` and a `structHash`. This produces hash corresponding\\n     * to the one signed with the\\n     * https://eips.ethereum.org/EIPS/eip-712[`eth_signTypedData`]\\n     * JSON-RPC method as part of EIP-712.\\n     *\\n     * See {recover}.\\n     */\\n    function toTypedDataHash(bytes32 domainSeparator, bytes32 structHash) internal pure returns (bytes32) {\\n        return keccak256(abi.encodePacked(\\\"\\\\x19\\\\x01\\\", domainSeparator, structHash));\\n    }\\n}\\n\",\"keccak256\":\"0xda898fa084aa1ddfdb346e6a40459e00a59d87071cce7c315a46d648dd71d0ba\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/cryptography/EIP712.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.8.0) (utils/cryptography/EIP712.sol)\\n\\npragma solidity ^0.8.0;\\n\\nimport \\\"./ECDSA.sol\\\";\\n\\n/**\\n * @dev https://eips.ethereum.org/EIPS/eip-712[EIP 712] is a standard for hashing and signing of typed structured data.\\n *\\n * The encoding specified in the EIP is very generic, and such a generic implementation in Solidity is not feasible,\\n * thus this contract does not implement the encoding itself. Protocols need to implement the type-specific encoding\\n * they need in their contracts using a combination of `abi.encode` and `keccak256`.\\n *\\n * This contract implements the EIP 712 domain separator ({_domainSeparatorV4}) that is used as part of the encoding\\n * scheme, and the final step of the encoding to obtain the message digest that is then signed via ECDSA\\n * ({_hashTypedDataV4}).\\n *\\n * The implementation of the domain separator was designed to be as efficient as possible while still properly updating\\n * the chain id to protect against replay attacks on an eventual fork of the chain.\\n *\\n * NOTE: This contract implements the version of the encoding known as \\\"v4\\\", as implemented by the JSON RPC method\\n * https://docs.metamask.io/guide/signing-data.html[`eth_signTypedDataV4` in MetaMask].\\n *\\n * _Available since v3.4._\\n */\\nabstract contract EIP712 {\\n    /* solhint-disable var-name-mixedcase */\\n    // Cache the domain separator as an immutable value, but also store the chain id that it corresponds to, in order to\\n    // invalidate the cached domain separator if the chain id changes.\\n    bytes32 private immutable _CACHED_DOMAIN_SEPARATOR;\\n    uint256 private immutable _CACHED_CHAIN_ID;\\n    address private immutable _CACHED_THIS;\\n\\n    bytes32 private immutable _HASHED_NAME;\\n    bytes32 private immutable _HASHED_VERSION;\\n    bytes32 private immutable _TYPE_HASH;\\n\\n    /* solhint-enable var-name-mixedcase */\\n\\n    /**\\n     * @dev Initializes the domain separator and parameter caches.\\n     *\\n     * The meaning of `name` and `version` is specified in\\n     * https://eips.ethereum.org/EIPS/eip-712#definition-of-domainseparator[EIP 712]:\\n     *\\n     * - `name`: the user readable name of the signing domain, i.e. the name of the DApp or the protocol.\\n     * - `version`: the current major version of the signing domain.\\n     *\\n     * NOTE: These parameters cannot be changed except through a xref:learn::upgrading-smart-contracts.adoc[smart\\n     * contract upgrade].\\n     */\\n    constructor(string memory name, string memory version) {\\n        bytes32 hashedName = keccak256(bytes(name));\\n        bytes32 hashedVersion = keccak256(bytes(version));\\n        bytes32 typeHash = keccak256(\\n            \\\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\\\"\\n        );\\n        _HASHED_NAME = hashedName;\\n        _HASHED_VERSION = hashedVersion;\\n        _CACHED_CHAIN_ID = block.chainid;\\n        _CACHED_DOMAIN_SEPARATOR = _buildDomainSeparator(typeHash, hashedName, hashedVersion);\\n        _CACHED_THIS = address(this);\\n        _TYPE_HASH = typeHash;\\n    }\\n\\n    /**\\n     * @dev Returns the domain separator for the current chain.\\n     */\\n    function _domainSeparatorV4() internal view returns (bytes32) {\\n        if (address(this) == _CACHED_THIS && block.chainid == _CACHED_CHAIN_ID) {\\n            return _CACHED_DOMAIN_SEPARATOR;\\n        } else {\\n            return _buildDomainSeparator(_TYPE_HASH, _HASHED_NAME, _HASHED_VERSION);\\n        }\\n    }\\n\\n    function _buildDomainSeparator(\\n        bytes32 typeHash,\\n        bytes32 nameHash,\\n        bytes32 versionHash\\n    ) private view returns (bytes32) {\\n        return keccak256(abi.encode(typeHash, nameHash, versionHash, block.chainid, address(this)));\\n    }\\n\\n    /**\\n     * @dev Given an already https://eips.ethereum.org/EIPS/eip-712#definition-of-hashstruct[hashed struct], this\\n     * function returns the hash of the fully encoded EIP712 message for this domain.\\n     *\\n     * This hash can be used together with {ECDSA-recover} to obtain the signer of a message. For example:\\n     *\\n     * ```solidity\\n     * bytes32 digest = _hashTypedDataV4(keccak256(abi.encode(\\n     *     keccak256(\\\"Mail(address to,string contents)\\\"),\\n     *     mailTo,\\n     *     keccak256(bytes(mailContents))\\n     * )));\\n     * address signer = ECDSA.recover(digest, signature);\\n     * ```\\n     */\\n    function _hashTypedDataV4(bytes32 structHash) internal view virtual returns (bytes32) {\\n        return ECDSA.toTypedDataHash(_domainSeparatorV4(), structHash);\\n    }\\n}\\n\",\"keccak256\":\"0x948d8b2d18f38141ec78c5229d770d950ebc781ed3f44cc9e3ccbb9fded5846a\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/math/Math.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v4.8.0) (utils/math/Math.sol)\\n\\npragma solidity ^0.8.0;\\n\\n/**\\n * @dev Standard math utilities missing in the Solidity language.\\n */\\nlibrary Math {\\n    enum Rounding {\\n        Down, // Toward negative infinity\\n        Up, // Toward infinity\\n        Zero // Toward zero\\n    }\\n\\n    /**\\n     * @dev Returns the largest of two numbers.\\n     */\\n    function max(uint256 a, uint256 b) internal pure returns (uint256) {\\n        return a > b ? a : b;\\n    }\\n\\n    /**\\n     * @dev Returns the smallest of two numbers.\\n     */\\n    function min(uint256 a, uint256 b) internal pure returns (uint256) {\\n        return a < b ? a : b;\\n    }\\n\\n    /**\\n     * @dev Returns the average of two numbers. The result is rounded towards\\n     * zero.\\n     */\\n    function average(uint256 a, uint256 b) internal pure returns (uint256) {\\n        // (a + b) / 2 can overflow.\\n        return (a & b) + (a ^ b) / 2;\\n    }\\n\\n    /**\\n     * @dev Returns the ceiling of the division of two numbers.\\n     *\\n     * This differs from standard division with `/` in that it rounds up instead\\n     * of rounding down.\\n     */\\n    function ceilDiv(uint256 a, uint256 b) internal pure returns (uint256) {\\n        // (a + b - 1) / b can overflow on addition, so we distribute.\\n        return a == 0 ? 0 : (a - 1) / b + 1;\\n    }\\n\\n    /**\\n     * @notice Calculates floor(x * y / denominator) with full precision. Throws if result overflows a uint256 or denominator == 0\\n     * @dev Original credit to Remco Bloemen under MIT license (https://xn--2-umb.com/21/muldiv)\\n     * with further edits by Uniswap Labs also under MIT license.\\n     */\\n    function mulDiv(\\n        uint256 x,\\n        uint256 y,\\n        uint256 denominator\\n    ) internal pure returns (uint256 result) {\\n        unchecked {\\n            // 512-bit multiply [prod1 prod0] = x * y. Compute the product mod 2^256 and mod 2^256 - 1, then use\\n            // use the Chinese Remainder Theorem to reconstruct the 512 bit result. The result is stored in two 256\\n            // variables such that product = prod1 * 2^256 + prod0.\\n            uint256 prod0; // Least significant 256 bits of the product\\n            uint256 prod1; // Most significant 256 bits of the product\\n            assembly {\\n                let mm := mulmod(x, y, not(0))\\n                prod0 := mul(x, y)\\n                prod1 := sub(sub(mm, prod0), lt(mm, prod0))\\n            }\\n\\n            // Handle non-overflow cases, 256 by 256 division.\\n            if (prod1 == 0) {\\n                return prod0 / denominator;\\n            }\\n\\n            // Make sure the result is less than 2^256. Also prevents denominator == 0.\\n            require(denominator > prod1);\\n\\n            ///////////////////////////////////////////////\\n            // 512 by 256 division.\\n            ///////////////////////////////////////////////\\n\\n            // Make division exact by subtracting the remainder from [prod1 prod0].\\n            uint256 remainder;\\n            assembly {\\n                // Compute remainder using mulmod.\\n                remainder := mulmod(x, y, denominator)\\n\\n                // Subtract 256 bit number from 512 bit number.\\n                prod1 := sub(prod1, gt(remainder, prod0))\\n                prod0 := sub(prod0, remainder)\\n            }\\n\\n            // Factor powers of two out of denominator and compute largest power of two divisor of denominator. Always >= 1.\\n            // See https://cs.stackexchange.com/q/138556/92363.\\n\\n            // Does not overflow because the denominator cannot be zero at this stage in the function.\\n            uint256 twos = denominator & (~denominator + 1);\\n            assembly {\\n                // Divide denominator by twos.\\n                denominator := div(denominator, twos)\\n\\n                // Divide [prod1 prod0] by twos.\\n                prod0 := div(prod0, twos)\\n\\n                // Flip twos such that it is 2^256 / twos. If twos is zero, then it becomes one.\\n                twos := add(div(sub(0, twos), twos), 1)\\n            }\\n\\n            // Shift in bits from prod1 into prod0.\\n            prod0 |= prod1 * twos;\\n\\n            // Invert denominator mod 2^256. Now that denominator is an odd number, it has an inverse modulo 2^256 such\\n            // that denominator * inv = 1 mod 2^256. Compute the inverse by starting with a seed that is correct for\\n            // four bits. That is, denominator * inv = 1 mod 2^4.\\n            uint256 inverse = (3 * denominator) ^ 2;\\n\\n            // Use the Newton-Raphson iteration to improve the precision. Thanks to Hensel's lifting lemma, this also works\\n            // in modular arithmetic, doubling the correct bits in each step.\\n            inverse *= 2 - denominator * inverse; // inverse mod 2^8\\n            inverse *= 2 - denominator * inverse; // inverse mod 2^16\\n            inverse *= 2 - denominator * inverse; // inverse mod 2^32\\n            inverse *= 2 - denominator * inverse; // inverse mod 2^64\\n            inverse *= 2 - denominator * inverse; // inverse mod 2^128\\n            inverse *= 2 - denominator * inverse; // inverse mod 2^256\\n\\n            // Because the division is now exact we can divide by multiplying with the modular inverse of denominator.\\n            // This will give us the correct result modulo 2^256. Since the preconditions guarantee that the outcome is\\n            // less than 2^256, this is the final result. We don't need to compute the high bits of the result and prod1\\n            // is no longer required.\\n            result = prod0 * inverse;\\n            return result;\\n        }\\n    }\\n\\n    /**\\n     * @notice Calculates x * y / denominator with full precision, following the selected rounding direction.\\n     */\\n    function mulDiv(\\n        uint256 x,\\n        uint256 y,\\n        uint256 denominator,\\n        Rounding rounding\\n    ) internal pure returns (uint256) {\\n        uint256 result = mulDiv(x, y, denominator);\\n        if (rounding == Rounding.Up && mulmod(x, y, denominator) > 0) {\\n            result += 1;\\n        }\\n        return result;\\n    }\\n\\n    /**\\n     * @dev Returns the square root of a number. If the number is not a perfect square, the value is rounded down.\\n     *\\n     * Inspired by Henry S. Warren, Jr.'s \\\"Hacker's Delight\\\" (Chapter 11).\\n     */\\n    function sqrt(uint256 a) internal pure returns (uint256) {\\n        if (a == 0) {\\n            return 0;\\n        }\\n\\n        // For our first guess, we get the biggest power of 2 which is smaller than the square root of the target.\\n        //\\n        // We know that the \\\"msb\\\" (most significant bit) of our target number `a` is a power of 2 such that we have\\n        // `msb(a) <= a < 2*msb(a)`. This value can be written `msb(a)=2**k` with `k=log2(a)`.\\n        //\\n        // This can be rewritten `2**log2(a) <= a < 2**(log2(a) + 1)`\\n        // \\u2192 `sqrt(2**k) <= sqrt(a) < sqrt(2**(k+1))`\\n        // \\u2192 `2**(k/2) <= sqrt(a) < 2**((k+1)/2) <= 2**(k/2 + 1)`\\n        //\\n        // Consequently, `2**(log2(a) / 2)` is a good first approximation of `sqrt(a)` with at least 1 correct bit.\\n        uint256 result = 1 << (log2(a) >> 1);\\n\\n        // At this point `result` is an estimation with one bit of precision. We know the true value is a uint128,\\n        // since it is the square root of a uint256. Newton's method converges quadratically (precision doubles at\\n        // every iteration). We thus need at most 7 iteration to turn our partial result with one bit of precision\\n        // into the expected uint128 result.\\n        unchecked {\\n            result = (result + a / result) >> 1;\\n            result = (result + a / result) >> 1;\\n            result = (result + a / result) >> 1;\\n            result = (result + a / result) >> 1;\\n            result = (result + a / result) >> 1;\\n            result = (result + a / result) >> 1;\\n            result = (result + a / result) >> 1;\\n            return min(result, a / result);\\n        }\\n    }\\n\\n    /**\\n     * @notice Calculates sqrt(a), following the selected rounding direction.\\n     */\\n    function sqrt(uint256 a, Rounding rounding) internal pure returns (uint256) {\\n        unchecked {\\n            uint256 result = sqrt(a);\\n            return result + (rounding == Rounding.Up && result * result < a ? 1 : 0);\\n        }\\n    }\\n\\n    /**\\n     * @dev Return the log in base 2, rounded down, of a positive value.\\n     * Returns 0 if given 0.\\n     */\\n    function log2(uint256 value) internal pure returns (uint256) {\\n        uint256 result = 0;\\n        unchecked {\\n            if (value >> 128 > 0) {\\n                value >>= 128;\\n                result += 128;\\n            }\\n            if (value >> 64 > 0) {\\n                value >>= 64;\\n                result += 64;\\n            }\\n            if (value >> 32 > 0) {\\n                value >>= 32;\\n                result += 32;\\n            }\\n            if (value >> 16 > 0) {\\n                value >>= 16;\\n                result += 16;\\n            }\\n            if (value >> 8 > 0) {\\n                value >>= 8;\\n                result += 8;\\n            }\\n            if (value >> 4 > 0) {\\n                value >>= 4;\\n                result += 4;\\n            }\\n            if (value >> 2 > 0) {\\n                value >>= 2;\\n                result += 2;\\n            }\\n            if (value >> 1 > 0) {\\n                result += 1;\\n            }\\n        }\\n        return result;\\n    }\\n\\n    /**\\n     * @dev Return the log in base 2, following the selected rounding direction, of a positive value.\\n     * Returns 0 if given 0.\\n     */\\n    function log2(uint256 value, Rounding rounding) internal pure returns (uint256) {\\n        unchecked {\\n            uint256 result = log2(value);\\n            return result + (rounding == Rounding.Up && 1 << result < value ? 1 : 0);\\n        }\\n    }\\n\\n    /**\\n     * @dev Return the log in base 10, rounded down, of a positive value.\\n     * Returns 0 if given 0.\\n     */\\n    function log10(uint256 value) internal pure returns (uint256) {\\n        uint256 result = 0;\\n        unchecked {\\n            if (value >= 10**64) {\\n                value /= 10**64;\\n                result += 64;\\n            }\\n            if (value >= 10**32) {\\n                value /= 10**32;\\n                result += 32;\\n            }\\n            if (value >= 10**16) {\\n                value /= 10**16;\\n                result += 16;\\n            }\\n            if (value >= 10**8) {\\n                value /= 10**8;\\n                result += 8;\\n            }\\n            if (value >= 10**4) {\\n                value /= 10**4;\\n                result += 4;\\n            }\\n            if (value >= 10**2) {\\n                value /= 10**2;\\n                result += 2;\\n            }\\n            if (value >= 10**1) {\\n                result += 1;\\n            }\\n        }\\n        return result;\\n    }\\n\\n    /**\\n     * @dev Return the log in base 10, following the selected rounding direction, of a positive value.\\n     * Returns 0 if given 0.\\n     */\\n    function log10(uint256 value, Rounding rounding) internal pure returns (uint256) {\\n        unchecked {\\n            uint256 result = log10(value);\\n            return result + (rounding == Rounding.Up && 10**result < value ? 1 : 0);\\n        }\\n    }\\n\\n    /**\\n     * @dev Return the log in base 256, rounded down, of a positive value.\\n     * Returns 0 if given 0.\\n     *\\n     * Adding one to the result gives the number of pairs of hex symbols needed to represent `value` as a hex string.\\n     */\\n    function log256(uint256 value) internal pure returns (uint256) {\\n        uint256 result = 0;\\n        unchecked {\\n            if (value >> 128 > 0) {\\n                value >>= 128;\\n                result += 16;\\n            }\\n            if (value >> 64 > 0) {\\n                value >>= 64;\\n                result += 8;\\n            }\\n            if (value >> 32 > 0) {\\n                value >>= 32;\\n                result += 4;\\n            }\\n            if (value >> 16 > 0) {\\n                value >>= 16;\\n                result += 2;\\n            }\\n            if (value >> 8 > 0) {\\n                result += 1;\\n            }\\n        }\\n        return result;\\n    }\\n\\n    /**\\n     * @dev Return the log in base 10, following the selected rounding direction, of a positive value.\\n     * Returns 0 if given 0.\\n     */\\n    function log256(uint256 value, Rounding rounding) internal pure returns (uint256) {\\n        unchecked {\\n            uint256 result = log256(value);\\n            return result + (rounding == Rounding.Up && 1 << (result * 8) < value ? 1 : 0);\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xa1e8e83cd0087785df04ac79fb395d9f3684caeaf973d9e2c71caef723a3a5d6\",\"license\":\"MIT\"},\"contracts/NftStationV2.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n\\npragma solidity ^0.8.16;\\n\\nimport \\\"@openzeppelin/contracts/utils/cryptography/EIP712.sol\\\";\\nimport \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport \\\"@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol\\\";\\n\\nimport \\\"./interfaces/INftBadge.sol\\\";\\nimport \\\"./interfaces/INftSoulAccessory.sol\\\";\\n\\ncontract NftStationV2 is Ownable, EIP712, ERC721Holder {\\n    using ECDSA for bytes32;\\n\\n    mapping(bytes32 => bool) public hasMinted; // check reuse signId\\n\\n    address public adminSigner;\\n\\n    bytes32 public constant NFTCLAIM_TYPEHASH =\\n        keccak256(\\\"NFT(uint256 uId,address nft,bytes32 signId,address mintTo)\\\");\\n\\n    bytes32 public constant NFTCLAIMBATCH_TYPEHASH =\\n        keccak256(\\n            \\\"NFT(uint256 uId,address nft,bytes32[] signIds,address mintTo)\\\"\\n        );\\n    bytes32 public constant NFTNFTSOULACCESSORYCLAIM_TYPEHASH =\\n        keccak256(\\n            \\\"NFT(uint256 uId,address nft,bytes32 signId,address mintTo,uint64 nftSoulAccessoryAssetId)\\\"\\n        );\\n\\n    error AlreadyMinted();\\n    error InvalidSignature();\\n\\n    event ClaimBadgeNFT(\\n        uint256 uId,\\n        uint256 nftId,\\n        bytes32 signId,\\n        address indexed nft,\\n        address mintTo\\n    );\\n\\n    event ClaimBadgeNFTBatch(\\n        uint256 uId,\\n        uint256[] nftIds,\\n        bytes32[] signIds,\\n        address indexed nft,\\n        address mintTo\\n    );\\n\\n    event ClaimNftSoulAccessory(\\n        uint256 uId,\\n        uint256 nftId,\\n        bytes32 signId,\\n        address indexed nft,\\n        address mintTo,\\n        uint64 nftSoulAccessoryAssetId\\n    );\\n\\n    constructor(\\n        string memory _name,\\n        string memory _version,\\n        address _signer\\n    ) EIP712(_name, _version) {\\n        adminSigner = _signer;\\n    }\\n\\n    function claimBadgeNFT(\\n        uint256 _uId,\\n        INftBadge _nft,\\n        bytes32 _signId,\\n        address _mintTo,\\n        bytes calldata _signature\\n    ) external {\\n        if (hasMinted[_signId]) {\\n            revert AlreadyMinted();\\n        }\\n\\n        if (!verifyClaimBadgeNFT(_uId, _nft, _signId, _mintTo, _signature)) {\\n            revert InvalidSignature();\\n        }\\n\\n        hasMinted[_signId] = true;\\n        uint256 nftId = _nft.mint(_mintTo, _uId);\\n\\n        emit ClaimBadgeNFT(_uId, nftId, _signId, address(_nft), _mintTo);\\n    }\\n\\n    function claimNftSoulAccessory(\\n        uint256 _uId,\\n        INftSoulAccessory _nft,\\n        bytes32 _signId,\\n        address _mintTo,\\n        uint64 _nftSoulAccessoryAssetId,\\n        bytes calldata _signature\\n    ) external {\\n        if (hasMinted[_signId]) {\\n            revert AlreadyMinted();\\n        }\\n\\n        if (\\n            !verifyClaimNftSoulAccessory(\\n                _uId,\\n                _nft,\\n                _signId,\\n                _mintTo,\\n                _signature,\\n                _nftSoulAccessoryAssetId\\n            )\\n        ) {\\n            revert InvalidSignature();\\n        }\\n\\n        hasMinted[_signId] = true;\\n        uint256 nftId = _nft.mint(_mintTo, _nftSoulAccessoryAssetId);\\n        emit ClaimNftSoulAccessory(\\n            _uId,\\n            nftId,\\n            _signId,\\n            address(_nft),\\n            _mintTo,\\n            _nftSoulAccessoryAssetId\\n        );\\n    }\\n\\n    function claimBadgeNFTBatch(\\n        uint256 _uId, //whitelist id\\n        INftBadge _nft,\\n        bytes32[] calldata _signIds,\\n        address _mintTo,\\n        bytes calldata _signature\\n    ) external {\\n        uint256 amount = _signIds.length;\\n        for (uint256 i; i < amount; ++i) {\\n            bytes32 signId = _signIds[i];\\n            if (hasMinted[signId]) {\\n                revert AlreadyMinted();\\n            }\\n            hasMinted[signId] = true;\\n        }\\n\\n        if (\\n            !verifyClaimBadgeNFTBatch(_uId, _nft, _signIds, _mintTo, _signature)\\n        ) {\\n            revert InvalidSignature();\\n        }\\n\\n        uint256[] memory nftIds = _nft.mintBatch(_mintTo, amount, _uId);\\n\\n        emit ClaimBadgeNFTBatch(_uId, nftIds, _signIds, address(_nft), _mintTo);\\n    }\\n\\n    function verifyClaimBadgeNFT(\\n        uint256 _uId,\\n        INftBadge _nft,\\n        bytes32 _signId,\\n        address _mintTo,\\n        bytes calldata _signature\\n    ) public view returns (bool) {\\n        return\\n            _hashTypedDataV4(\\n                keccak256(\\n                    abi.encode(NFTCLAIM_TYPEHASH, _uId, _nft, _signId, _mintTo)\\n                )\\n            ).recover(_signature) == adminSigner;\\n    }\\n\\n    function verifyClaimNftSoulAccessory(\\n        uint256 _uId,\\n        INftSoulAccessory _nft,\\n        bytes32 _signId,\\n        address _mintTo,\\n        bytes calldata _signature,\\n        uint64 _nftSoulAccessoryAssetId\\n    ) public view returns (bool) {\\n        return\\n            _hashTypedDataV4(\\n                keccak256(\\n                    abi.encode(\\n                        NFTNFTSOULACCESSORYCLAIM_TYPEHASH,\\n                        _uId,\\n                        _nft,\\n                        _signId,\\n                        _mintTo,\\n                        _nftSoulAccessoryAssetId\\n                    )\\n                )\\n            ).recover(_signature) == adminSigner;\\n    }\\n\\n    function verifyClaimBadgeNFTBatch(\\n        uint256 _uId,\\n        INftBadge _nft,\\n        bytes32[] calldata _signIds,\\n        address _mintTo,\\n        bytes calldata _signature\\n    ) public view returns (bool) {\\n        return\\n            _hashTypedDataV4(\\n                keccak256(\\n                    abi.encode(\\n                        NFTCLAIMBATCH_TYPEHASH,\\n                        _uId,\\n                        _nft,\\n                        keccak256(abi.encodePacked(_signIds)),\\n                        _mintTo\\n                    )\\n                )\\n            ).recover(_signature) == adminSigner;\\n    }\\n\\n    function updateAdminSigner(address _signer) external onlyOwner {\\n        adminSigner = _signer;\\n    }\\n}\\n\",\"keccak256\":\"0xdcf76f0d63bbf3acd265c8c7b8c7422525344a05e518cbe5119f2cab37741fd8\",\"license\":\"MIT\"},\"contracts/interfaces/INftSoulAccessory.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n\\npragma solidity ^0.8.16;\\n\\ninterface INftSoulAccessory {\\n    function mint(address _to, uint64 _assetId) external returns (uint256);\\n}\\n\",\"keccak256\":\"0xf4ed2ebd8408e1bccad63b89d1aa51dccafd2314cbe31bff73772d3344e686ab\",\"license\":\"MIT\"},\"contracts/interfaces/INftBadge.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n\\npragma solidity ^0.8.16;\\n\\ninterface INftBadge {\\n    function mint(address _to, uint256 _cId) external returns (uint256);\\n\\n    function mintBatch(\\n        address _to,\\n        uint256 _amount,\\n        uint256 _cId\\n    ) external returns (uint256[] memory);\\n\\n    function burn(uint256 _tokenId) external;\\n\\n    function burnBatch(uint256[] calldata _ids) external;\\n}\\n\",\"keccak256\":\"0x6ce1b99596e176f6b68c4c2b70e2913d45ee08b66657a81d733314a9bfa8d860\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x6101406040523480156200001257600080fd5b50604051620017d9380380620017d9833981016040819052620000359162000212565b82826200004233620000fd565b815160208084019190912082518383012060e08290526101008190524660a0818152604080517f8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f81880181905281830187905260608201869052608082019490945230818401528151808203909301835260c00190528051940193909320919290916080523060c052610120525050600280546001600160a01b0319166001600160a01b039490941693909317909255506200029f92505050565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b634e487b7160e01b600052604160045260246000fd5b600082601f8301126200017557600080fd5b81516001600160401b03808211156200019257620001926200014d565b604051601f8301601f19908116603f01168101908282118183101715620001bd57620001bd6200014d565b81604052838152602092508683858801011115620001da57600080fd5b600091505b83821015620001fe5785820183015181830184015290820190620001df565b600093810190920192909252949350505050565b6000806000606084860312156200022857600080fd5b83516001600160401b03808211156200024057600080fd5b6200024e8783880162000163565b945060208601519150808211156200026557600080fd5b50620002748682870162000163565b604086015190935090506001600160a01b03811681146200029457600080fd5b809150509250925092565b60805160a05160c05160e05161010051610120516114ea620002ef6000396000610bea01526000610c3901526000610c1401526000610b6d01526000610b9701526000610bc101526114ea6000f3fe608060405234801561001057600080fd5b50600436106101005760003560e01c80638da5cb5b11610097578063dc20e9fb11610066578063dc20e9fb1461025d578063e6e6e7bd14610284578063f2fde38b146102ab578063ff9d2dcc146102be57600080fd5b80638da5cb5b146101dd578063a848a78014610202578063c766731e14610215578063ce5201251461022857600080fd5b8063715018a6116100d3578063715018a61461018c578063763b6eb5146101945780637dbd77db146101a7578063863f9ba9146101ca57600080fd5b8063150b7a021461010557806317d1d57214610141578063292bfc34146101565780634e5767b214610179575b600080fd5b610123610113366004610f46565b630a85bd0160e11b949350505050565b6040516001600160e01b031990911681526020015b60405180910390f35b61015461014f366004611064565b6102d1565b005b6101696101643660046110f1565b610436565b6040519015158152602001610138565b61015461018736600461117e565b61051c565b6101546106ac565b6101546101a2366004611237565b6106c0565b6101696101b53660046112b3565b60016020526000908152604090205460ff1681565b6101696101d8366004611237565b61080a565b6000546001600160a01b03165b6040516001600160a01b039091168152602001610138565b61016961021036600461117e565b6108c4565b6101546102233660046112cc565b610996565b61024f7f79bc0a17541be7a5cbad1f32ca5919dbeca7f9fe25e5b22e13bac51645a26e3181565b604051908152602001610138565b61024f7fcdc53c3f497ef86b0eb0cbfd6ff4b915340b5c07f59672b14de1f0641ee6689481565b61024f7fbbbf9ee03c3e87d4d0aec4bd92556f9e7857e0f39f319eef4884f1998ff951b781565b6101546102b93660046112cc565b6109c0565b6002546101ea906001600160a01b031681565b60008581526001602052604090205460ff161561030157604051631bbdf5c560e31b815260040160405180910390fd5b61031087878787868689610436565b61032d57604051638baa579f60e01b815260040160405180910390fd5b6000858152600160208190526040808320805460ff1916909217909155516302893c5b60e41b81526001600160a01b03868116600483015267ffffffffffffffff86166024830152881690632893c5b0906044016020604051808303816000875af11580156103a0573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906103c491906112f0565b604080518a8152602081018390529081018890526001600160a01b03878116606083015267ffffffffffffffff87166080830152919250908816907fe774220d5b4ae9954cd421f135a84e38e91842c4c6c7c14dc7af44958fac379e9060a00160405180910390a25050505050505050565b600254604080516020601f86018190048102820181019092528481526000926001600160a01b0316916105069190879087908190840183828082843760009201919091525050604080517f79bc0a17541be7a5cbad1f32ca5919dbeca7f9fe25e5b22e13bac51645a26e3160208201529081018e90526001600160a01b03808e166060830152608082018d90528b1660a082015267ffffffffffffffff881660c0820152610500925060e00190505b60405160208183030381529060405280519060200120610a3e565b90610a92565b6001600160a01b03161498975050505050505050565b8360005b818110156105a757600087878381811061053c5761053c611309565b60209081029290920135600081815260019093526040909220549192505060ff161561057b57604051631bbdf5c560e31b815260040160405180910390fd5b6000908152600160208190526040909120805460ff191690911790556105a08161131f565b9050610520565b506105b7888888888888886108c4565b6105d457604051638baa579f60e01b815260040160405180910390fd5b604051631740d57560e11b81526001600160a01b03858116600483015260248201839052604482018a905260009190891690632e81aaea906064016000604051808303816000875af115801561062e573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f191682016040526106569190810190611346565b9050876001600160a01b03167ff7a895ab7e55b041f958c4afb8a1ce81889ce68fd6bf51d58a7e1275fd9d80268a838a8a8a6040516106999594939291906113ec565b60405180910390a2505050505050505050565b6106b4610ab6565b6106be6000610b10565b565b60008481526001602052604090205460ff16156106f057604051631bbdf5c560e31b815260040160405180910390fd5b6106fe86868686868661080a565b61071b57604051638baa579f60e01b815260040160405180910390fd5b6000848152600160208190526040808320805460ff1916909217909155516340c10f1960e01b81526001600160a01b038581166004830152602482018990528716906340c10f19906044016020604051808303816000875af1158015610785573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906107a991906112f0565b60408051898152602081018390529081018790526001600160a01b038681166060830152919250908716907fcd760565a0b93d738e81af7d622650e0971190db7e359a4319e3ff066bbc80aa9060800160405180910390a250505050505050565b600254604080516020601f85018190048102820181019092528381526000926001600160a01b0316916108ad9190869086908190840183828082843760009201919091525050604080517fbbbf9ee03c3e87d4d0aec4bd92556f9e7857e0f39f319eef4884f1998ff951b760208201529081018d90526001600160a01b03808d166060830152608082018c90528a1660a0820152610500925060c00190506104e5565b6001600160a01b03161490505b9695505050505050565b600254604080516020601f85018190048102820181019092528381526000926001600160a01b031691610506919086908690819084018382808284376000920191909152505060405161050092507fcdc53c3f497ef86b0eb0cbfd6ff4b915340b5c07f59672b14de1f0641ee6689491508d908d90610949908e908e90602001611475565b60408051601f198184030181528282528051602091820120908301959095528101929092526001600160a01b039081166060830152608082019290925290891660a082015260c0016104e5565b61099e610ab6565b600280546001600160a01b0319166001600160a01b0392909216919091179055565b6109c8610ab6565b6001600160a01b038116610a325760405162461bcd60e51b815260206004820152602660248201527f4f776e61626c653a206e6577206f776e657220697320746865207a65726f206160448201526564647265737360d01b60648201526084015b60405180910390fd5b610a3b81610b10565b50565b6000610a8c610a4b610b60565b8360405161190160f01b6020820152602281018390526042810182905260009060620160405160208183030381529060405280519060200120905092915050565b92915050565b6000806000610aa18585610c87565b91509150610aae81610ccc565b509392505050565b6000546001600160a01b031633146106be5760405162461bcd60e51b815260206004820181905260248201527f4f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e65726044820152606401610a29565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6000306001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016148015610bb957507f000000000000000000000000000000000000000000000000000000000000000046145b15610be357507f000000000000000000000000000000000000000000000000000000000000000090565b50604080517f00000000000000000000000000000000000000000000000000000000000000006020808301919091527f0000000000000000000000000000000000000000000000000000000000000000828401527f000000000000000000000000000000000000000000000000000000000000000060608301524660808301523060a0808401919091528351808403909101815260c0909201909252805191012090565b6000808251604103610cbd5760208301516040840151606085015160001a610cb187828585610e16565b94509450505050610cc5565b506000905060025b9250929050565b6000816004811115610ce057610ce061149e565b03610ce85750565b6001816004811115610cfc57610cfc61149e565b03610d495760405162461bcd60e51b815260206004820152601860248201527f45434453413a20696e76616c6964207369676e617475726500000000000000006044820152606401610a29565b6002816004811115610d5d57610d5d61149e565b03610daa5760405162461bcd60e51b815260206004820152601f60248201527f45434453413a20696e76616c6964207369676e6174757265206c656e677468006044820152606401610a29565b6003816004811115610dbe57610dbe61149e565b03610a3b5760405162461bcd60e51b815260206004820152602260248201527f45434453413a20696e76616c6964207369676e6174757265202773272076616c604482015261756560f01b6064820152608401610a29565b6000807f7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0831115610e4d5750600090506003610ed1565b6040805160008082526020820180845289905260ff881692820192909252606081018690526080810185905260019060a0016020604051602081039080840390855afa158015610ea1573d6000803e3d6000fd5b5050604051601f1901519150506001600160a01b038116610eca57600060019250925050610ed1565b9150600090505b94509492505050565b6001600160a01b0381168114610a3b57600080fd5b8035610efa81610eda565b919050565b634e487b7160e01b600052604160045260246000fd5b604051601f8201601f1916810167ffffffffffffffff81118282101715610f3e57610f3e610eff565b604052919050565b60008060008060808587031215610f5c57600080fd5b8435610f6781610eda565b9350602085810135610f7881610eda565b935060408601359250606086013567ffffffffffffffff80821115610f9c57600080fd5b818801915088601f830112610fb057600080fd5b813581811115610fc257610fc2610eff565b610fd4601f8201601f19168501610f15565b91508082528984828501011115610fea57600080fd5b808484018584013760008482840101525080935050505092959194509250565b803567ffffffffffffffff81168114610efa57600080fd5b60008083601f84011261103457600080fd5b50813567ffffffffffffffff81111561104c57600080fd5b602083019150836020828501011115610cc557600080fd5b600080600080600080600060c0888a03121561107f57600080fd5b87359650602088013561109181610eda565b95506040880135945060608801356110a881610eda565b93506110b66080890161100a565b925060a088013567ffffffffffffffff8111156110d257600080fd5b6110de8a828b01611022565b989b979a50959850939692959293505050565b600080600080600080600060c0888a03121561110c57600080fd5b87359650602088013561111e81610eda565b955060408801359450606088013561113581610eda565b9350608088013567ffffffffffffffff81111561115157600080fd5b61115d8a828b01611022565b9094509250611170905060a0890161100a565b905092959891949750929550565b600080600080600080600060a0888a03121561119957600080fd5b8735965060208801356111ab81610eda565b9550604088013567ffffffffffffffff808211156111c857600080fd5b818a0191508a601f8301126111dc57600080fd5b8135818111156111eb57600080fd5b8b60208260051b850101111561120057600080fd5b602083019750955061121460608b01610eef565b945060808a013591508082111561122a57600080fd5b506110de8a828b01611022565b60008060008060008060a0878903121561125057600080fd5b86359550602087013561126281610eda565b945060408701359350606087013561127981610eda565b9250608087013567ffffffffffffffff81111561129557600080fd5b6112a189828a01611022565b979a9699509497509295939492505050565b6000602082840312156112c557600080fd5b5035919050565b6000602082840312156112de57600080fd5b81356112e981610eda565b9392505050565b60006020828403121561130257600080fd5b5051919050565b634e487b7160e01b600052603260045260246000fd5b60006001820161133f57634e487b7160e01b600052601160045260246000fd5b5060010190565b6000602080838503121561135957600080fd5b825167ffffffffffffffff8082111561137157600080fd5b818501915085601f83011261138557600080fd5b81518181111561139757611397610eff565b8060051b91506113a8848301610f15565b81815291830184019184810190888411156113c257600080fd5b938501935b838510156113e0578451825293850193908501906113c7565b98975050505050505050565b600060808201878352602060808185015281885180845260a086019150828a01935060005b8181101561142d57845183529383019391830191600101611411565b505084810360408601528681526001600160fb1b0387111561144e57600080fd5b8660051b92508288838301379091010190506108ba60608301846001600160a01b03169052565b60006001600160fb1b0383111561148b57600080fd5b8260051b80858437919091019392505050565b634e487b7160e01b600052602160045260246000fdfea26469706673582212205be2963b03bc45da1b12f68f8ddcd83632326f66bf9cd7782c43e3188892e61c64736f6c63430008120033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106101005760003560e01c80638da5cb5b11610097578063dc20e9fb11610066578063dc20e9fb1461025d578063e6e6e7bd14610284578063f2fde38b146102ab578063ff9d2dcc146102be57600080fd5b80638da5cb5b146101dd578063a848a78014610202578063c766731e14610215578063ce5201251461022857600080fd5b8063715018a6116100d3578063715018a61461018c578063763b6eb5146101945780637dbd77db146101a7578063863f9ba9146101ca57600080fd5b8063150b7a021461010557806317d1d57214610141578063292bfc34146101565780634e5767b214610179575b600080fd5b610123610113366004610f46565b630a85bd0160e11b949350505050565b6040516001600160e01b031990911681526020015b60405180910390f35b61015461014f366004611064565b6102d1565b005b6101696101643660046110f1565b610436565b6040519015158152602001610138565b61015461018736600461117e565b61051c565b6101546106ac565b6101546101a2366004611237565b6106c0565b6101696101b53660046112b3565b60016020526000908152604090205460ff1681565b6101696101d8366004611237565b61080a565b6000546001600160a01b03165b6040516001600160a01b039091168152602001610138565b61016961021036600461117e565b6108c4565b6101546102233660046112cc565b610996565b61024f7f79bc0a17541be7a5cbad1f32ca5919dbeca7f9fe25e5b22e13bac51645a26e3181565b604051908152602001610138565b61024f7fcdc53c3f497ef86b0eb0cbfd6ff4b915340b5c07f59672b14de1f0641ee6689481565b61024f7fbbbf9ee03c3e87d4d0aec4bd92556f9e7857e0f39f319eef4884f1998ff951b781565b6101546102b93660046112cc565b6109c0565b6002546101ea906001600160a01b031681565b60008581526001602052604090205460ff161561030157604051631bbdf5c560e31b815260040160405180910390fd5b61031087878787868689610436565b61032d57604051638baa579f60e01b815260040160405180910390fd5b6000858152600160208190526040808320805460ff1916909217909155516302893c5b60e41b81526001600160a01b03868116600483015267ffffffffffffffff86166024830152881690632893c5b0906044016020604051808303816000875af11580156103a0573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906103c491906112f0565b604080518a8152602081018390529081018890526001600160a01b03878116606083015267ffffffffffffffff87166080830152919250908816907fe774220d5b4ae9954cd421f135a84e38e91842c4c6c7c14dc7af44958fac379e9060a00160405180910390a25050505050505050565b600254604080516020601f86018190048102820181019092528481526000926001600160a01b0316916105069190879087908190840183828082843760009201919091525050604080517f79bc0a17541be7a5cbad1f32ca5919dbeca7f9fe25e5b22e13bac51645a26e3160208201529081018e90526001600160a01b03808e166060830152608082018d90528b1660a082015267ffffffffffffffff881660c0820152610500925060e00190505b60405160208183030381529060405280519060200120610a3e565b90610a92565b6001600160a01b03161498975050505050505050565b8360005b818110156105a757600087878381811061053c5761053c611309565b60209081029290920135600081815260019093526040909220549192505060ff161561057b57604051631bbdf5c560e31b815260040160405180910390fd5b6000908152600160208190526040909120805460ff191690911790556105a08161131f565b9050610520565b506105b7888888888888886108c4565b6105d457604051638baa579f60e01b815260040160405180910390fd5b604051631740d57560e11b81526001600160a01b03858116600483015260248201839052604482018a905260009190891690632e81aaea906064016000604051808303816000875af115801561062e573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f191682016040526106569190810190611346565b9050876001600160a01b03167ff7a895ab7e55b041f958c4afb8a1ce81889ce68fd6bf51d58a7e1275fd9d80268a838a8a8a6040516106999594939291906113ec565b60405180910390a2505050505050505050565b6106b4610ab6565b6106be6000610b10565b565b60008481526001602052604090205460ff16156106f057604051631bbdf5c560e31b815260040160405180910390fd5b6106fe86868686868661080a565b61071b57604051638baa579f60e01b815260040160405180910390fd5b6000848152600160208190526040808320805460ff1916909217909155516340c10f1960e01b81526001600160a01b038581166004830152602482018990528716906340c10f19906044016020604051808303816000875af1158015610785573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906107a991906112f0565b60408051898152602081018390529081018790526001600160a01b038681166060830152919250908716907fcd760565a0b93d738e81af7d622650e0971190db7e359a4319e3ff066bbc80aa9060800160405180910390a250505050505050565b600254604080516020601f85018190048102820181019092528381526000926001600160a01b0316916108ad9190869086908190840183828082843760009201919091525050604080517fbbbf9ee03c3e87d4d0aec4bd92556f9e7857e0f39f319eef4884f1998ff951b760208201529081018d90526001600160a01b03808d166060830152608082018c90528a1660a0820152610500925060c00190506104e5565b6001600160a01b03161490505b9695505050505050565b600254604080516020601f85018190048102820181019092528381526000926001600160a01b031691610506919086908690819084018382808284376000920191909152505060405161050092507fcdc53c3f497ef86b0eb0cbfd6ff4b915340b5c07f59672b14de1f0641ee6689491508d908d90610949908e908e90602001611475565b60408051601f198184030181528282528051602091820120908301959095528101929092526001600160a01b039081166060830152608082019290925290891660a082015260c0016104e5565b61099e610ab6565b600280546001600160a01b0319166001600160a01b0392909216919091179055565b6109c8610ab6565b6001600160a01b038116610a325760405162461bcd60e51b815260206004820152602660248201527f4f776e61626c653a206e6577206f776e657220697320746865207a65726f206160448201526564647265737360d01b60648201526084015b60405180910390fd5b610a3b81610b10565b50565b6000610a8c610a4b610b60565b8360405161190160f01b6020820152602281018390526042810182905260009060620160405160208183030381529060405280519060200120905092915050565b92915050565b6000806000610aa18585610c87565b91509150610aae81610ccc565b509392505050565b6000546001600160a01b031633146106be5760405162461bcd60e51b815260206004820181905260248201527f4f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e65726044820152606401610a29565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6000306001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016148015610bb957507f000000000000000000000000000000000000000000000000000000000000000046145b15610be357507f000000000000000000000000000000000000000000000000000000000000000090565b50604080517f00000000000000000000000000000000000000000000000000000000000000006020808301919091527f0000000000000000000000000000000000000000000000000000000000000000828401527f000000000000000000000000000000000000000000000000000000000000000060608301524660808301523060a0808401919091528351808403909101815260c0909201909252805191012090565b6000808251604103610cbd5760208301516040840151606085015160001a610cb187828585610e16565b94509450505050610cc5565b506000905060025b9250929050565b6000816004811115610ce057610ce061149e565b03610ce85750565b6001816004811115610cfc57610cfc61149e565b03610d495760405162461bcd60e51b815260206004820152601860248201527f45434453413a20696e76616c6964207369676e617475726500000000000000006044820152606401610a29565b6002816004811115610d5d57610d5d61149e565b03610daa5760405162461bcd60e51b815260206004820152601f60248201527f45434453413a20696e76616c6964207369676e6174757265206c656e677468006044820152606401610a29565b6003816004811115610dbe57610dbe61149e565b03610a3b5760405162461bcd60e51b815260206004820152602260248201527f45434453413a20696e76616c6964207369676e6174757265202773272076616c604482015261756560f01b6064820152608401610a29565b6000807f7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0831115610e4d5750600090506003610ed1565b6040805160008082526020820180845289905260ff881692820192909252606081018690526080810185905260019060a0016020604051602081039080840390855afa158015610ea1573d6000803e3d6000fd5b5050604051601f1901519150506001600160a01b038116610eca57600060019250925050610ed1565b9150600090505b94509492505050565b6001600160a01b0381168114610a3b57600080fd5b8035610efa81610eda565b919050565b634e487b7160e01b600052604160045260246000fd5b604051601f8201601f1916810167ffffffffffffffff81118282101715610f3e57610f3e610eff565b604052919050565b60008060008060808587031215610f5c57600080fd5b8435610f6781610eda565b9350602085810135610f7881610eda565b935060408601359250606086013567ffffffffffffffff80821115610f9c57600080fd5b818801915088601f830112610fb057600080fd5b813581811115610fc257610fc2610eff565b610fd4601f8201601f19168501610f15565b91508082528984828501011115610fea57600080fd5b808484018584013760008482840101525080935050505092959194509250565b803567ffffffffffffffff81168114610efa57600080fd5b60008083601f84011261103457600080fd5b50813567ffffffffffffffff81111561104c57600080fd5b602083019150836020828501011115610cc557600080fd5b600080600080600080600060c0888a03121561107f57600080fd5b87359650602088013561109181610eda565b95506040880135945060608801356110a881610eda565b93506110b66080890161100a565b925060a088013567ffffffffffffffff8111156110d257600080fd5b6110de8a828b01611022565b989b979a50959850939692959293505050565b600080600080600080600060c0888a03121561110c57600080fd5b87359650602088013561111e81610eda565b955060408801359450606088013561113581610eda565b9350608088013567ffffffffffffffff81111561115157600080fd5b61115d8a828b01611022565b9094509250611170905060a0890161100a565b905092959891949750929550565b600080600080600080600060a0888a03121561119957600080fd5b8735965060208801356111ab81610eda565b9550604088013567ffffffffffffffff808211156111c857600080fd5b818a0191508a601f8301126111dc57600080fd5b8135818111156111eb57600080fd5b8b60208260051b850101111561120057600080fd5b602083019750955061121460608b01610eef565b945060808a013591508082111561122a57600080fd5b506110de8a828b01611022565b60008060008060008060a0878903121561125057600080fd5b86359550602087013561126281610eda565b945060408701359350606087013561127981610eda565b9250608087013567ffffffffffffffff81111561129557600080fd5b6112a189828a01611022565b979a9699509497509295939492505050565b6000602082840312156112c557600080fd5b5035919050565b6000602082840312156112de57600080fd5b81356112e981610eda565b9392505050565b60006020828403121561130257600080fd5b5051919050565b634e487b7160e01b600052603260045260246000fd5b60006001820161133f57634e487b7160e01b600052601160045260246000fd5b5060010190565b6000602080838503121561135957600080fd5b825167ffffffffffffffff8082111561137157600080fd5b818501915085601f83011261138557600080fd5b81518181111561139757611397610eff565b8060051b91506113a8848301610f15565b81815291830184019184810190888411156113c257600080fd5b938501935b838510156113e0578451825293850193908501906113c7565b98975050505050505050565b600060808201878352602060808185015281885180845260a086019150828a01935060005b8181101561142d57845183529383019391830191600101611411565b505084810360408601528681526001600160fb1b0387111561144e57600080fd5b8660051b92508288838301379091010190506108ba60608301846001600160a01b03169052565b60006001600160fb1b0383111561148b57600080fd5b8260051b80858437919091019392505050565b634e487b7160e01b600052602160045260246000fdfea26469706673582212205be2963b03bc45da1b12f68f8ddcd83632326f66bf9cd7782c43e3188892e61c64736f6c63430008120033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {
+      "onERC721Received(address,address,uint256,bytes)": {
+        "details": "See {IERC721Receiver-onERC721Received}. Always returns `IERC721Receiver.onERC721Received.selector`."
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions anymore. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 396,
+        "contract": "contracts/NftStationV2.sol:NftStationV2",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 22100,
+        "contract": "contracts/NftStationV2.sol:NftStationV2",
+        "label": "hasMinted",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "astId": 22102,
+        "contract": "contracts/NftStationV2.sol:NftStationV2",
+        "label": "adminSigner",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_address"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_bytes32,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      }
+    }
+  }
+}
