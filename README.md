@@ -68,3 +68,5 @@ the script will deploy contracts in sequence
 27. Increase allowance for reward
 28. Increase allowance for reward item redeemer
 29. Add 17 assets in asa
+
+---
